@@ -10,7 +10,7 @@ import CoreVideo
 import Metal
 import os
 
-#if canImport(MetalFX)
+#if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
 import MetalFX
 #endif
 
@@ -35,13 +35,13 @@ final class FrameEnhancer {
     private let textureCache: CVMetalTextureCache
     private let log = Logger(category: .render)
 
-    #if canImport(MetalFX)
+    #if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
     private var cachedScaler: AnyObject?
     #endif
     private var scalerKey: ScalerKey?
 
     var supportsUpscaling: Bool {
-        #if canImport(MetalFX)
+        #if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
         guard #available(tvOS 27.2, *) else { return false }
         return MTLFXSpatialScalerDescriptor.supportsDevice(metalDevice)
         #else
@@ -243,7 +243,7 @@ final class FrameEnhancer {
     func upscale(_ input: MTLTexture, commands: MTLCommandBuffer, width: Int, height: Int)
         -> MTLTexture?
     {
-        #if canImport(MetalFX)
+        #if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
         guard #available(tvOS 27.2, *) else { return nil }
         let key = ScalerKey(
             inputWidth: input.width,
@@ -307,7 +307,7 @@ final class FrameEnhancer {
     func clear() {
         temporalHistory = TemporalHistory()
         intermediateTextures.removeAll()
-        #if canImport(MetalFX)
+        #if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
         cachedScaler = nil
         scalerKey = nil
         #endif
@@ -317,7 +317,7 @@ final class FrameEnhancer {
 // MARK: - Private
 
 private extension FrameEnhancer {
-    #if canImport(MetalFX)
+    #if canImport(MetalFX) && (!os(tvOS) || compiler(>=6.4))
     @available(tvOS 27.2, *)
     func makeScaler(for input: MTLTexture, width: Int, height: Int) -> MTLFXSpatialScaler? {
         let descriptor = MTLFXSpatialScalerDescriptor()

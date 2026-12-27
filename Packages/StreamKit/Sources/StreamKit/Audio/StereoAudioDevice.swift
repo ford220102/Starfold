@@ -128,6 +128,9 @@ final class StereoAudioDevice: NSObject, LKRTCAudioDevice, @unchecked Sendable {
     }
 
     private func resumptionObservers() -> [NSObjectProtocol] {
+        // tvOS 26 SDK does not declare the tvOS 27 resumption notification.
+        // Interruption observers remain active; older SDK uses the existing fallback.
+        #if !os(tvOS) || compiler(>=6.4)
         guard #available(iOS 27, tvOS 27, visionOS 27, *) else { return [] }
 
         let observer = observe(AVAudioSession.resumptionRecommendationNotification) {
@@ -135,6 +138,9 @@ final class StereoAudioDevice: NSObject, LKRTCAudioDevice, @unchecked Sendable {
             self?.recover(.resume("resumption recommended"))
         }
         return [observer]
+        #else
+        return []
+        #endif
     }
 
     private func backgroundObservers() -> [NSObjectProtocol] {

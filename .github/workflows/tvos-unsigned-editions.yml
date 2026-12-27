@@ -1,6 +1,12 @@
 name: Build Starfold tvOS editions (unsigned)
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Standard free Apple runner (26 compatibility or 27 SDK)
+        type: choice
+        options: [macos-26, xcode-27]
+        default: macos-26
 permissions:
   contents: read
 jobs:
@@ -16,13 +22,18 @@ jobs:
             label: Starfold Cloud
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: xcodebuild -version && xcodebuild -showsdks
+      - name: Verify native toolchain
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun --sdk appletvos --show-sdk-version
       - name: Build native Apple TV device application
         env:
           EDITION: ${{ matrix.edition }}
