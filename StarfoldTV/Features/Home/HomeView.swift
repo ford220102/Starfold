@@ -27,7 +27,7 @@ struct HomeView: View {
                         onBrowse: onBrowse
                     )
 
-                    if !libraryViewModel.recentGames.isEmpty {
+                    if TVEdition.current.allowsCloud, !libraryViewModel.recentGames.isEmpty {
                         GameShelf(
                             title: "home.recentlyPlayed.title",
                             games: libraryViewModel.recentGames,

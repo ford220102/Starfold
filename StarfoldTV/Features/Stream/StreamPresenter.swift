@@ -61,7 +61,7 @@ final class StreamPresenter {
     }
 
     func start(_ target: StreamTarget) {
-        guard !isEnding, !isPresented else { return }
+        guard TVEdition.current.permits(target), !isEnding, !isPresented else { return }
 
         self.target = target
 

@@ -9,10 +9,14 @@
 			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>starfold</string>
+				<string>$(STARFOLD_TV_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleDisplayName</key>
+	<string>$(STARFOLD_TV_DISPLAY_NAME)</string>
+	<key>StarfoldTVEdition</key>
+	<string>$(STARFOLD_TV_EDITION)</string>
 	<key>StarfoldAppGroup</key>
 	<string>$(STARFOLD_APP_GROUP)</string>
 	<key>StarfoldMicrosoftClientID</key>

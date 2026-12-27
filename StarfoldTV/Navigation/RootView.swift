@@ -16,7 +16,7 @@ struct RootView: View {
     @Environment(AppViewModel.self) private var appViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var streamPresenter: StreamPresenter?
-    @State private var selectedTab = RootTab.home
+    @State private var selectedTab = TVEdition.current == .cloud ? RootTab.library : RootTab.home
     @State private var libraryPath: [CloudGame] = []
     @State private var pendingLink: TopShelfLink?
     @State private var isSignInPresented = false
@@ -104,16 +104,20 @@ struct RootView: View {
                 HomeHostView(onBrowse: { selectedTab = .library })
             }
 
-            Tab("app.tab.library", systemImage: "cloud", value: RootTab.library) {
-                LibraryHostView(path: $libraryPath)
+            if TVEdition.current.allowsCloud {
+                Tab("app.tab.library", systemImage: "cloud", value: RootTab.library) {
+                    LibraryHostView(path: $libraryPath)
+                }
             }
 
             Tab("app.tab.settings", systemImage: "gear", value: RootTab.settings) {
                 SettingsHostView(onAddAccount: { isSignInPresented = true })
             }
 
-            Tab(value: RootTab.search, role: .search) {
-                SearchHostView()
+            if TVEdition.current.allowsCloud {
+                Tab(value: RootTab.search, role: .search) {
+                    SearchHostView()
+                }
             }
         }
     }
@@ -166,12 +170,13 @@ struct RootView: View {
     }
 
     private func publish(_ snapshot: TopShelfSnapshot?) {
-        guard let snapshot, TopShelfStore().save(snapshot) else { return }
+        guard TVEdition.current == .both, let snapshot, TopShelfStore().save(snapshot) else { return }
 
         TVTopShelfContentProvider.topShelfContentDidChange()
     }
 
     private func open(_ url: URL, presenter: StreamPresenter) {
+        guard TVEdition.current == .both else { return }
         pendingLink = TopShelfLink(url: url)
 
         followPendingLink(presenter)

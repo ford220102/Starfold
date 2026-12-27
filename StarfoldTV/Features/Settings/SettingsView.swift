@@ -19,7 +19,9 @@ struct SettingsView: View {
         Form {
             QualitySettingsSection(settingsViewModel: settingsViewModel)
 
-            CloudGamingSettingsSection(settingsViewModel: settingsViewModel)
+            if TVEdition.current.allowsCloud {
+                CloudGamingSettingsSection(settingsViewModel: settingsViewModel)
+            }
 
             PictureSettingsSection(settingsViewModel: settingsViewModel)
 

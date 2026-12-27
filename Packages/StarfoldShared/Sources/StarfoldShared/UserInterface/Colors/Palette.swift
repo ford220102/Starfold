@@ -70,9 +70,15 @@ public struct Palette: Identifiable, Equatable, Sendable {
             primary = [.init(0x0A8470)]
             primaryLabel = .init(0xFFFFFF)
             hasPrimaryGlow = false
+            #if os(tvOS)
+            accent = .init(0x73E85B)
+            night = .init(0x0B100C)
+            nightRaised = .init(0x17231A)
+            #else
             accent = .init(0x3DDBB0)
             night = .init(0x05141A)
             nightRaised = .init(0x0C2830)
+            #endif
         case .sunrise:
             let amber = RGBColor(red: 1.0, green: 0.690, blue: 0.259)
             let coral = RGBColor(red: 1.0, green: 0.408, blue: 0.294)

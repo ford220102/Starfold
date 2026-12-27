@@ -21,17 +21,21 @@ struct HomeCardRow: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: dimensions.spaceXXLarge) {
-                if let console = homeViewModel.firstConsole {
+                if TVEdition.current.allowsRemote, let console = homeViewModel.firstConsole {
                     consoleCard(console)
                 }
 
-                CloudCard(libraryViewModel: libraryViewModel, width: cardWidth, onBrowse: onBrowse)
+                if TVEdition.current.allowsCloud {
+                    CloudCard(libraryViewModel: libraryViewModel, width: cardWidth, onBrowse: onBrowse)
+                }
 
-                switch homeViewModel.consolesContent {
-                case .loading: SkeletonCard(width: cardWidth)
-                case .failed(let reason): failedMessage(reason)
-                case .empty: emptyMessage
-                case .consoles: ForEach(homeViewModel.otherConsoles) { consoleCard($0) }
+                if TVEdition.current.allowsRemote {
+                    switch homeViewModel.consolesContent {
+                    case .loading: SkeletonCard(width: cardWidth)
+                    case .failed(let reason): failedMessage(reason)
+                    case .empty: emptyMessage
+                    case .consoles: ForEach(homeViewModel.otherConsoles) { consoleCard($0) }
+                    }
                 }
             }
             .padding(.vertical, dimensions.spaceMedium)

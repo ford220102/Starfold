@@ -1,0 +1,68 @@
+name: Build Starfold tvOS editions (unsigned)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: remote
+            label: Starfold Remote
+            bundle: net.ford220102.starfold.remote
+          - edition: cloud
+            label: Starfold Cloud
+            bundle: net.ford220102.starfold.cloud
+    name: tvOS ${{ matrix.edition }}
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version && xcodebuild -showsdks
+      - name: Build native Apple TV device application
+        env:
+          EDITION: ${{ matrix.edition }}
+          LABEL: ${{ matrix.label }}
+          BUNDLE: ${{ matrix.bundle }}
+        run: |
+          set -euo pipefail
+          xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Release -sdk appletvos \
+            -destination 'generic/platform=tvOS' -derivedDataPath "$RUNNER_TEMP/derived" \
+            -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            "STARFOLD_BUNDLE_ID=$BUNDLE" "STARFOLD_TV_EDITION=$EDITION" "STARFOLD_TV_DISPLAY_NAME=$LABEL" \
+            "STARFOLD_TV_SCHEME=starfold-$EDITION" build
+          app="$RUNNER_TEMP/derived/Build/Products/Release-appletvos/Starfold.app"
+          test -f "$app/Info.plist"
+          mkdir -p "$RUNNER_TEMP/package/Payload" dist
+          cp -R "$app" "$RUNNER_TEMP/package/Payload/"
+          cp LICENSE THIRD_PARTY_NOTICES.md "$RUNNER_TEMP/package/"
+          # Include original notices in the delivery bundle too; no authentication token or signing secrets.
+          ( cd "$RUNNER_TEMP/package" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/dist/Starfold-$EDITION-tvOS-unsigned.ipa" Payload )
+          cp LICENSE THIRD_PARTY_NOTICES.md dist/
+          python3 - <<'PY'
+          import os,plistlib,zipfile,struct,hashlib
+          from pathlib import Path
+          p=Path('dist')/f"Starfold-{os.environ['EDITION']}-tvOS-unsigned.ipa"
+          with zipfile.ZipFile(p) as z:
+              a=plistlib.loads(z.read('Payload/Starfold.app/Info.plist'))
+              assert a['CFBundleIdentifier']==os.environ['BUNDLE']
+              assert a['CFBundleDisplayName']==os.environ['LABEL']
+              assert a['StarfoldTVEdition']==os.environ['EDITION']
+              assert a['CFBundleSupportedPlatforms']==['AppleTVOS']
+              assert int(a['MinimumOSVersion'].split('.')[0])==26
+              b=z.read('Payload/Starfold.app/'+a['CFBundleExecutable'])
+              assert struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c)
+              assert not any('/_CodeSignature/' in n for n in z.namelist())
+          print('UNSIGNED TVOS ARM64 APP PASS',p.name)
+          (Path('dist')/'SHA256SUMS').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Starfold-${{ matrix.edition }}-tvOS-unsigned
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
