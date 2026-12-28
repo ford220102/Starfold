@@ -5,14 +5,15 @@ on:
       runner:
         description: Standard free Apple runner (26 compatibility or 27 SDK)
         type: choice
-        options: [macos-26, xcode-27]
-        default: macos-26
+        options: [macos-26-intel, macos-26, xcode-27]
+        default: macos-26-intel
 permissions:
   contents: read
 jobs:
   build:
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         include:
           - edition: remote
@@ -42,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Release -sdk appletvos \
-            -destination 'generic/platform=tvOS' -derivedDataPath "$RUNNER_TEMP/derived" \
+            -destination 'generic/platform=tvOS' ARCHS=arm64 -derivedDataPath "$RUNNER_TEMP/derived" \
             -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             "STARFOLD_BUNDLE_ID=$BUNDLE" "STARFOLD_TV_EDITION=$EDITION" "STARFOLD_TV_DISPLAY_NAME=$LABEL" \
             "STARFOLD_TV_SCHEME=starfold-$EDITION" build
