@@ -117,10 +117,14 @@ final class StereoAudioDevice: NSObject, LKRTCAudioDevice, @unchecked Sendable {
     private func handleInterruption(_ userInfo: [AnyHashable: Any]?) {
         let type = (userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
             .flatMap(AVAudioSession.InterruptionType.init)
+        #if os(tvOS)
+        log.info("Audio interruption \(type == .ended ? "ended" : "began", privacy: .public)")
+        #else
         let reason = (userInfo?[AVAudioSessionInterruptionReasonKey] as? UInt) ?? 0
         log.info(
             "Audio interruption \(type == .ended ? "ended" : "began", privacy: .public), reason \(reason)"
         )
+        #endif
 
         if type == .ended {
             recover(.resume("interruption ended"))

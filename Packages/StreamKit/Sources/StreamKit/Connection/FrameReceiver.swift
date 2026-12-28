@@ -35,7 +35,12 @@ final class FrameReceiver: NSObject, LKRTCVideoRenderer, @unchecked Sendable {
             rtpTimestamp: UInt32(bitPattern: frame.timeStamp),
             arrival: CACurrentMediaTime()
         )
-        let (sink, onFrame) = lock.withLock { (sink, onFrame) }
+        // Preserve the single atomic snapshot; explicit types/self avoid older Swift
+        // inferring the newly declared local names from within their own initializer.
+        let snapshot: ((any VideoFrameReceiving)?, FrameTimingHandler?) = lock.withLock {
+            (self.sink, self.onFrame)
+        }
+        let (sink, onFrame) = snapshot
         sink?.render(buffer.pixelBuffer, timing: timing)
 
         onFrame?(timing)
