@@ -21,6 +21,8 @@ public final class LibraryViewModel {
     public private(set) var games: [CloudGame] = []
     public private(set) var recentGames: [CloudGame] = []
     public private(set) var cloudAccess: CloudAccess = .unknown
+    public private(set) var membershipEvidence: CloudMembershipEvidence = .unknown
+    private var refreshGeneration = 0
 
     let favoritesStore: FavoritesStore
     private(set) var curatedLists: [CatalogClient.List: [CloudGame]] = [:]
@@ -142,6 +144,7 @@ public final class LibraryViewModel {
         recentGames = library.recentGames
         curatedLists = library.curated
         cloudAccess = library.access
+        membershipEvidence = library.membershipEvidence
         cloudState = .loaded
     }
 
@@ -150,16 +153,20 @@ public final class LibraryViewModel {
     }
 
     public func refresh() async {
+        refreshGeneration += 1
+        let generation = refreshGeneration
+        membershipEvidence = .unknown
         cloudState = .loading
 
         do {
             let library = try await cloudLibraryService.library()
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, generation == refreshGeneration else { return }
 
             show(library)
 
             saveSnapshot()
         } catch {
+            guard !Task.isCancelled, generation == refreshGeneration else { return }
             recordFailure(error)
         }
     }

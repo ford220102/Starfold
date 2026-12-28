@@ -77,6 +77,26 @@ struct GSSVClientTests {
     }
 
     @Test
+    func titlesKeepMembershipEvidenceFromTheAuthenticatedResponse() async throws {
+        let server = XboxServerStub()
+        server.on(
+            "\(XboxEndpoint.cloudRegion.rawValue)/v2/titles",
+            json: """
+                {"results":[
+                {"titleId":"ULTIMATE","details":{"productId":"9AAA","hasEntitlement":true,"userSubscriptions":["XGPULTIMATE"]}},
+                {"titleId":"FREE","details":{"productId":"9BBB","hasEntitlement":false,"isFreeInStore":true,"userSubscriptions":["XGPULTIMATE"]}},
+                {"titleId":"OTHER","details":{"productId":"9CCC","hasEntitlement":true,"userSubscriptions":["XGPUNKNOWN"]}},
+                {"titleId":"OWNED","details":{"productId":"9DDD","hasEntitlement":true}}]}
+                """
+        )
+        let client = makeClient(server: server)
+        let titles = try await client.titles()
+        #expect(titles.filter(\.hasUltimateSubscriptionEntitlement).map(\.id) == ["ULTIMATE"])
+        #expect(titles.filter(\.hasSubscriptionEntitlement).map(\.id) == ["ULTIMATE", "OTHER"])
+        #expect(titles.filter(\.hasNonSubscriptionEntitlement).map(\.id) == ["OWNED"])
+    }
+
+    @Test
     func titlesThenKeepTheTouchBundlesTheTitleCarries() async throws {
         // Given
         let server = XboxServerStub()

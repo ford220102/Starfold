@@ -158,6 +158,57 @@ struct AppViewModelTests {
     }
 
     @Test
+    func membershipIsCurrentAccountEvidenceAndDisappearsOnFailedRefresh() async {
+        let harness = AppHarness()
+        let first = CloudLibraryServiceStub()
+        var ultimate = CloudLibrary.dummyGamePass
+        ultimate.membershipEvidence = .ultimate
+        first.content = .success(ultimate)
+        let second = CloudLibraryServiceStub()
+        second.isHanging = true
+        harness.accountService.savedAccounts = [
+            .dummy(id: "1111", gamertag: "First", cloudLibraryService: first),
+            .dummy(id: "2222", gamertag: "Second", cloudLibraryService: second),
+        ]
+        let app = harness.appViewModel
+        await app.restore()
+        #expect(await Eventually().holds { app.cloudMembershipEvidence == .ultimate })
+        #expect(app.settingsViewModel.cloudMembershipEvidence == .ultimate)
+
+        await app.switchAccount(to: "2222")
+        #expect(app.cloudMembershipEvidence == .unknown)
+        #expect(app.settingsViewModel.cloudMembershipEvidence == .unknown)
+
+        second.isHanging = false
+        var free = CloudLibrary.dummyGamePass
+        free.access = .freeToPlay
+        free.membershipEvidence = .freeToPlay
+        second.content = .success(free)
+        await app.refreshCloudMembership()
+        #expect(app.cloudMembershipEvidence == .freeToPlay)
+        second.content = .failure(XboxAccountError.signInRequired)
+        await app.refreshCloudMembership()
+        #expect(app.cloudMembershipEvidence == .unknown)
+        #expect(app.isSignInExpired)
+    }
+
+    @Test
+    func verifiedMembershipIsNotRestoredFromSavedLibrary() async {
+        let harness = AppHarness()
+        let service = CloudLibraryServiceStub()
+        var content = CloudLibrary.dummyGamePass
+        content.membershipEvidence = .ultimate
+        service.content = .success(content)
+        let library = harness.library(for: "1111", service: service)
+        await library.refresh()
+        #expect(library.membershipEvidence == .ultimate)
+
+        let cached = AppHarness(relaunching: harness).library(for: "1111", service: CloudLibraryServiceStub())
+        #expect(cached.cloudAccess == .gamePass)
+        #expect(cached.membershipEvidence == .unknown)
+    }
+
+    @Test
     func signOutWhenAnotherAccountIsSavedThenSwitchesToIt() async {
         // Given
         let harness = makeHarness(accounts: ["1111": "First", "2222": "Second"], lastUsed: "1111")

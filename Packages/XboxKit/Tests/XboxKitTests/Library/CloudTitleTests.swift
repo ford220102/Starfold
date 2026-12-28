@@ -11,6 +11,24 @@ import Testing
 @testable import XboxKit
 
 struct CloudTitleTests {
+    @Test(arguments: [
+        (true, false, ["XGPULTIMATE"], true),
+        (false, true, ["XGPULTIMATE"], false),
+        (true, false, ["XGPULTIMATE_TRIAL"], false),
+        (true, false, ["GamePass"], false),
+        (true, false, [String](), false),
+        (false, false, ["XGPULTIMATE"], false),
+    ])
+    func ultimateRequiresExplicitExactCodeAndPositiveEntitlement(
+        hasEntitlement: Bool, isFree: Bool, subscriptions: [String], ultimate: Bool
+    ) {
+        let title = CloudTitle(id: "GAME", productID: "9ABC", hasEntitlement: hasEntitlement,
+            isFreeInStore: isFree, supportedInputTypes: [], userSubscriptions: subscriptions)
+        #expect(title.hasUltimateSubscriptionEntitlement == ultimate)
+        #expect(title.hasSubscriptionEntitlement == (hasEntitlement && !subscriptions.isEmpty))
+        #expect(title.hasNonSubscriptionEntitlement == (hasEntitlement && !isFree && subscriptions.isEmpty))
+    }
+
     @Test
     func initWhenACacheHasNoTouchBundlesThenDecodesWithNone() throws {
         // Given

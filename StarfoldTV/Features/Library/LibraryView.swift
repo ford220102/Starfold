@@ -16,6 +16,9 @@ struct LibraryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: dimensions.spaceXXXLarge) {
+                Text(libraryViewModel.isLoading ? CloudMembershipEvidence.checkingText : libraryViewModel.membershipEvidence.statusText)
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
                 switch libraryViewModel.placeholder {
                 case .loading: LoadingView()
                 case .failed(let reason):

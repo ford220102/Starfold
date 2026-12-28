@@ -37,6 +37,24 @@ public struct CloudTitle: Codable, Sendable, Hashable, Identifiable {
         !userSubscriptions.isEmpty
     }
 
+    /// A positive entitlement on the authenticated title response is required;
+    /// the cloud offering name or a free-to-play title alone is not evidence.
+    public var hasUltimateSubscriptionEntitlement: Bool {
+        hasEntitlement && userSubscriptions.contains("XGPULTIMATE")
+    }
+
+    public var hasSubscriptionEntitlement: Bool {
+        hasEntitlement && userSubscriptions.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
+    /// The titles service does not tell us whether this came from a purchase,
+    /// promotion, or some other non-subscription entitlement.
+    public var hasNonSubscriptionEntitlement: Bool {
+        hasEntitlement && !isFreeInStore && userSubscriptions.isEmpty
+    }
+
+    public var isFreeToPlay: Bool { isFreeInStore }
+
     public var supportsTouch: Bool {
         let touchInputTypes: Set<TitleInputType> = [.nativeTouch, .customTouchOverlay]
         let hasTouchInput = supportedInputTypes.contains {

@@ -7,14 +7,14 @@ on:
       runner:
         description: Standard free Apple runner (26 compatibility or 27 SDK)
         type: choice
-        options: [macos-26-intel, macos-26, xcode-27]
-        default: macos-26-intel
+        options: [macos-26, xcode-27]
+        default: macos-26
 permissions:
   contents: read
 jobs:
   regression:
     name: Native Swift package regression checks (macOS)
-    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -23,16 +23,17 @@ jobs:
       - name: Toolchain and Metal
         run: |
           set -euo pipefail
+          test "$(uname -m)" = arm64
           xcodebuild -version
           if ! xcrun --sdk macosx metal --version; then
             xcodebuild -downloadComponent metalToolchain
           fi
       - name: Account generation and credential rollback tests
-        run: swift test --package-path Packages/XboxKit --filter AccountStoreTests
+        run: swift test --package-path Packages/XboxKit --filter 'AccountStoreTests|CloudTitleTests|GSSVClientTests'
       - name: Reconnect and held-button input tests
         run: swift test --package-path Packages/StreamKit --filter GatedGamepadPolicyTests
       - name: Account switching, settings and virtual keyboard tests
-        run: swift test --package-path Packages/StarfoldShared --filter 'SystemDialogsViewModelTests|AppViewModelTests|SettingsViewModelTests'
+        run: swift test --package-path Packages/StarfoldShared --filter 'SystemDialogsViewModelTests|AppViewModelTests|SettingsViewModelTests|LiveCloudLibraryServiceTests|CloudAccessPresentationTests'
   build:
     strategy:
       fail-fast: false
@@ -46,7 +47,7 @@ jobs:
             label: Starfold Cloud
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
-    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +56,7 @@ jobs:
       - name: Verify native toolchain
         run: |
           set -euo pipefail
+          test "$(uname -m)" = arm64
           xcodebuild -version
           xcodebuild -showsdks
           xcrun --sdk appletvos --show-sdk-version

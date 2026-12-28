@@ -249,6 +249,18 @@ public final class SettingsViewModel {
         }
     }
 
+    public var cloudMembershipEvidence: CloudMembershipEvidence {
+        sessionController?.cloudMembershipEvidence ?? .unknown
+    }
+
+    public var isCheckingCloudMembership: Bool {
+        sessionController?.isCheckingCloudMembership ?? false
+    }
+
+    public func refreshCloudMembership() async {
+        await sessionController?.refreshCloudMembership()
+    }
+
     public var signOutSubject: String {
         sessionController?.signedInGamertag ?? AppInfo().displayName
     }
