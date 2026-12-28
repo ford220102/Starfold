@@ -1,5 +1,7 @@
 name: Starfold tvOS native visual preview
 on:
+  push:
+    branches: [tvos-polish-visual-20261228]
   workflow_dispatch:
 permissions:
   contents: read
@@ -73,8 +75,13 @@ jobs:
             xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-preview.png"
             sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-preview.png"
             xcrun simctl terminate "$TV_SIM" "$bundle"
+            xcrun simctl launch "$TV_SIM" "$bundle" -AppleLanguages \(pl\) -AppleLocale pl_PL --visual-settings
+            sleep 7
+            xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-settings-pl.png"
+            sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-settings-pl.png"
+            xcrun simctl terminate "$TV_SIM" "$bundle"
           done
-          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Release IPA source unchanged.\n' > dist/README.txt
+          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Polish Home/Library and Settings screenshots; release source unchanged by fixture.\n' > dist/README.txt
           shasum -a 256 dist/*.png > dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:

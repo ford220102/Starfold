@@ -97,6 +97,14 @@ public actor StreamController {
     assert s.count(a) == 1 and s.count('.task { await appViewModel.restore() }') == 1
     app.write_text(s.replace(a, 'PreviewObjectPool.appViewModel(signedIn: true)')
                    .replace('.task { await appViewModel.restore() }', ''))
+    # Visual fixture can open the real native Settings view without simulating
+    # a controller or communicating with a Microsoft account.
+    root_view = ROOT/'StarfoldTV/Navigation/RootView.swift'
+    rv = root_view.read_text()
+    initial = '@State private var selectedTab = TVEdition.current == .cloud ? RootTab.library : RootTab.home'
+    assert rv.count(initial) == 1
+    rv = rv.replace(initial, '@State private var selectedTab = ProcessInfo.processInfo.arguments.contains("--visual-settings") ? RootTab.settings : (TVEdition.current == .cloud ? RootTab.library : RootTab.home)')
+    root_view.write_text(rv.replace('import StarfoldShared', 'import Foundation\nimport StarfoldShared', 1))
     count = 0
     for p in (ROOT/'StarfoldTV').rglob('*.swift'):
         text = p.read_text()
