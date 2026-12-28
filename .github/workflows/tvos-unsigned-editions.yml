@@ -8,7 +8,7 @@ on:
         description: Standard free Apple runner (26 compatibility or 27 SDK)
         type: choice
         options: [macos-26, xcode-27]
-        default: macos-26
+        default: xcode-27
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   regression:
     name: Native Swift package regression checks (macOS)
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,7 +51,7 @@ jobs:
             label: Starfold Cloud
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
