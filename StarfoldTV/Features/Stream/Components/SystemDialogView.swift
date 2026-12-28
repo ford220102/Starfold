@@ -16,7 +16,7 @@ struct SystemDialogView: View {
     var body: some View {
         let draftText: Binding<String> = .init(
             get: { systemDialogsViewModel.text },
-            set: { systemDialogsViewModel.changeText(to: $0) }
+            set: { systemDialogsViewModel.changeText(to: $0, for: dialog) }
         )
 
         switch dialog.kind {

@@ -10,6 +10,12 @@
             "value" : "Home"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strona główna"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cloud Gaming"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry w chmurze"
           }
         },
         "zh-Hans" : {
@@ -44,6 +56,12 @@
             "value" : "Settings"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,6 +77,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anuluj"
           }
         },
         "zh-Hans" : {
@@ -78,6 +102,12 @@
             "value" : "Loading…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -95,10 +125,39 @@
             "value" : "OK"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "好"
+          }
+        }
+      }
+    },
+    "controller.guide.instructions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If Apple TV takes the Xbox logo button, open the stream menu using the remote's Play/Pause button and choose Xbox Guide."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli Apple TV przejmuje przycisk z logo Xbox, otwórz menu transmisji przyciskiem Odtwarzaj/Pauza na pilocie i wybierz przewodnik Xbox."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果 Apple TV 接管了 Xbox 标志按钮，请使用遥控器的播放/暂停按钮打开串流菜单，然后选择 Xbox 指南。"
           }
         }
       }
@@ -110,6 +169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check Again"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź ponownie"
           }
         },
         "zh-Hans" : {
@@ -129,6 +194,12 @@
             "value" : "Pair a controller in Apple TV Settings > Remotes and Devices > Bluetooth."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparuj kontroler w ustawieniach Apple TV > Piloty i urządzenia > Bluetooth."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -146,10 +217,62 @@
             "value" : "Connect a Controller"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podłącz kontroler"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "连接手柄"
+          }
+        }
+      }
+    },
+    "controller.power.instructions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the physical Xbox button to turn the controller on. To disconnect or change its controls, use Apple TV Settings > Remotes and Devices > Bluetooth."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naciśnij fizyczny przycisk Xbox, aby włączyć kontroler. Aby go rozłączyć lub zmienić sterowanie, otwórz Ustawienia Apple TV > Piloty i urządzenia > Bluetooth."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按手柄上的 Xbox 实体按钮以开机。如需断开连接或更改控制设置，请打开 Apple TV 设置 > 遥控器与设备 > 蓝牙。"
+          }
+        }
+      }
+    },
+    "controller.prompt.connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller ready"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroler gotowy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手柄已就绪"
           }
         }
       }
@@ -163,10 +286,62 @@
             "value" : "Play"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graj"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始游戏"
+          }
+        }
+      }
+    },
+    "controller.status.connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controller connected"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroler połączony"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手柄已连接"
+          }
+        }
+      }
+    },
+    "controller.status.disconnected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No controller connected"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak podłączonego kontrolera"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未连接手柄"
           }
         }
       }
@@ -178,6 +353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "About"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informacje"
           }
         },
         "zh-Hans" : {
@@ -197,6 +378,12 @@
             "value" : "Play"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graj"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on Remote features on your Xbox, then refresh."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz funkcje zdalne na konsoli Xbox, a następnie odśwież."
           }
         },
         "zh-Hans" : {
@@ -231,6 +424,12 @@
             "value" : "No Consoles"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak konsol"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -246,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t Load Consoles"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wczytać konsol"
           }
         },
         "zh-Hans" : {
@@ -265,6 +470,12 @@
             "value" : "Refresh"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odśwież"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -282,6 +493,12 @@
             "value" : "Recently Played"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnio grane"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -294,6 +511,12 @@
       "comment" : "Home screen: title of the cloud gaming card",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox Cloud Gaming"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox Cloud Gaming"
@@ -316,6 +539,12 @@
             "value" : "All Games"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie gry"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -331,6 +560,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retry"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
           }
         },
         "zh-Hans" : {
@@ -350,6 +585,12 @@
             "value" : "Couldn’t Load Games"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wczytać gier"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +606,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Free-to-play games. Game Pass is required for the full catalog."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry bezpłatne. Pełny katalog wymaga Game Pass."
           }
         },
         "zh-Hans" : {
@@ -384,6 +631,12 @@
             "value" : "Cloud gaming isn’t available for this account or region."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry w chmurze nie są dostępne dla tego konta lub regionu."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -399,6 +652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refresh"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odśwież"
           }
         },
         "zh-Hans" : {
@@ -418,6 +677,12 @@
             "value" : "Cloud Gaming Unavailable"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry w chmurze niedostępne"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Games"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szukaj gier"
           }
         },
         "zh-Hans" : {
@@ -452,6 +723,12 @@
             "value" : "Add Account"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj konto"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -467,6 +744,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Account"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto"
           }
         },
         "zh-Hans" : {
@@ -486,6 +769,12 @@
             "value" : "Sign Out…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyloguj się…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -501,6 +790,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appearance"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygląd"
           }
         },
         "zh-Hans" : {
@@ -520,6 +815,12 @@
             "value" : "Color"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolor"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not every game offers every language."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie każda gra oferuje wszystkie języki."
           }
         },
         "zh-Hans" : {
@@ -554,6 +861,12 @@
             "value" : "Cloud Gaming"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry w chmurze"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -569,6 +882,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Game language"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Język gry"
           }
         },
         "zh-Hans" : {
@@ -588,6 +907,12 @@
             "value" : "While you're away, Starfold nudges the left stick now and then so the console doesn't disconnect for being idle, and keeps the screen awake. Characters may move slightly in some games. Applies from the next console stream."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy nie grasz, Starfold co pewien czas lekko porusza lewą gałką, aby konsola nie rozłączyła się z powodu bezczynności, i utrzymuje ekran włączony. W niektórych grach postać może się nieznacznie poruszyć. Ustawienie obowiązuje od następnej transmisji z konsoli."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -600,6 +925,12 @@
       "comment" : "Number of minutes to keep a console stream active after controller input stops.",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
@@ -622,6 +953,12 @@
             "value" : "Xbox Default"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienie domyślne Xbox"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,6 +974,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stay Connected When Idle"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utrzymuj połączenie podczas bezczynności"
           }
         },
         "zh-Hans" : {
@@ -656,6 +999,12 @@
             "value" : "Controllers"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrolery"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -671,6 +1020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Player %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracz %lld"
           }
         },
         "zh-Hans" : {
@@ -690,6 +1045,12 @@
             "value" : "Rumble"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wibracje"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +1066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Smooth Gradients"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygładzaj przejścia tonalne"
           }
         },
         "zh-Hans" : {
@@ -724,6 +1091,12 @@
             "value" : "Reduce Blockiness"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redukuj artefakty blokowe"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -739,6 +1112,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reduce Noise"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redukuj szumy"
           }
         },
         "zh-Hans" : {
@@ -758,6 +1137,12 @@
             "value" : "Processed on this Apple TV, which can add delay. Noise reduction may leave trails behind moving objects."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przetwarzanie odbywa się na tym Apple TV i może zwiększać opóźnienie. Redukcja szumów może pozostawiać smugi za poruszającymi się obiektami."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -773,6 +1158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Picture Enhancement"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulepszanie obrazu"
           }
         },
         "zh-Hans" : {
@@ -792,6 +1183,12 @@
             "value" : "Sharpen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyostrzanie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -807,6 +1204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upscale to TV Resolution"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skaluj do rozdzielczości TV"
           }
         },
         "zh-Hans" : {
@@ -826,6 +1229,12 @@
             "value" : "Buffer"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bufor"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +1250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standard keeps the picture smooth and buffers only as much as your network needs. Low Latency shows frames sooner but stutters when Wi-Fi is uneven."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb standardowy zapewnia płynny obraz i buforuje tyle, ile wymaga sieć. Niskie opóźnienie wyświetla klatki wcześniej, ale przy niestabilnym Wi-Fi mogą wystąpić zacięcia."
           }
         },
         "zh-Hans" : {
@@ -860,6 +1275,12 @@
             "value" : "Picture"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obraz"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -875,6 +1296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show statistics while streaming"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż statystyki podczas transmisji"
           }
         },
         "zh-Hans" : {
@@ -894,6 +1321,12 @@
             "value" : "Maximum bitrate"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksymalna przepływność"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -909,6 +1342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cloud quality"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jakość w chmurze"
           }
         },
         "zh-Hans" : {
@@ -928,6 +1367,12 @@
             "value" : "Console quality"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jakość z konsoli"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -943,6 +1388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatic lowers the resolution when the network can’t keep up. Changes apply to the next stream."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb automatyczny obniża rozdzielczość, gdy sieć nie nadąża. Zmiany obowiązują od następnej transmisji."
           }
         },
         "zh-Hans" : {
@@ -962,6 +1413,12 @@
             "value" : "Quality"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jakość"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -977,6 +1434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign Out"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyloguj się"
           }
         },
         "zh-Hans" : {
@@ -996,10 +1459,62 @@
             "value" : "Sign out of %@?"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wylogować się z konta %@?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "要退出“%@”吗？"
+          }
+        }
+      }
+    },
+    "settings.signOut.failed.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The saved account could not be removed. Try again."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się usunąć zapisanego konta. Spróbuj ponownie."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法移除已保存的账户，请重试。"
+          }
+        }
+      }
+    },
+    "settings.signOut.failed.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-out failed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wylogować"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出登录失败"
           }
         }
       }
@@ -1011,6 +1526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod %@"
           }
         },
         "zh-Hans" : {
@@ -1030,6 +1551,12 @@
             "value" : "or enter the code at %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lub wpisz kod na stronie %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1045,6 +1572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scan with your phone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj telefonem"
           }
         },
         "zh-Hans" : {
@@ -1064,6 +1597,12 @@
             "value" : "Waiting for sign in…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekiwanie na zalogowanie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1079,6 +1618,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your sign-in expired. Sign in again to keep playing."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesja logowania wygasła. Zaloguj się ponownie, aby kontynuować grę."
           }
         },
         "zh-Hans" : {
@@ -1098,6 +1643,12 @@
             "value" : "Sign In"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1113,6 +1664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign In Again"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się ponownie"
           }
         },
         "zh-Hans" : {
@@ -1132,6 +1689,12 @@
             "value" : "Get a New Code"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobierz nowy kod"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1147,6 +1710,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing sign-in…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotowywanie logowania…"
           }
         },
         "zh-Hans" : {
@@ -1166,6 +1735,12 @@
             "value" : "Add Account"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj konto"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1756,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowe"
           }
         },
         "zh-Hans" : {
@@ -1200,6 +1781,12 @@
             "value" : "Back"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstecz"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1215,6 +1802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retry"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
           }
         },
         "zh-Hans" : {
@@ -1234,6 +1827,12 @@
             "value" : "Disconnect"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozłącz"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,10 +1850,62 @@
             "value" : "Xbox Guide"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przewodnik Xbox"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox 指南"
+          }
+        }
+      }
+    },
+    "stream.menu.messagesGuide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox messages (Guide)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomości Xbox (przewodnik)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox 消息（指南）"
+          }
+        }
+      }
+    },
+    "stream.menu.messagesGuide.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the in-game Guide when available. Starfold does not provide a separate party chat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwiera przewodnik w grze, jeśli dana usługa go udostępnia. Starfold nie zapewnia osobnego czatu grupowego."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在可用时打开游戏内指南。Starfold 不提供单独的派对聊天。"
           }
         }
       }
@@ -1266,6 +1917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Picture Mode"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb obrazu"
           }
         },
         "zh-Hans" : {
@@ -1285,6 +1942,12 @@
             "value" : "Statistics"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statystyki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1300,6 +1963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Latency"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opóźnienie"
           }
         },
         "zh-Hans" : {
@@ -1319,6 +1988,12 @@
             "value" : "Disconnecting…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozłączanie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1334,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing stream…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotowywanie transmisji…"
           }
         },
         "zh-Hans" : {
@@ -1353,6 +2034,12 @@
             "value" : "Consoles"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konsole"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1368,6 +2055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue Playing"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj grę"
           }
         },
         "zh-Hans" : {
@@ -1387,6 +2080,12 @@
             "value" : "Play your Xbox in any room."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graj na swoim Xbox w dowolnym pokoju."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1402,6 +2101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your console, on your TV"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja konsola na telewizorze"
           }
         },
         "zh-Hans" : {
@@ -1421,6 +2126,12 @@
             "value" : "Any Bluetooth controller works."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Działa z kontrolerami Bluetooth."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1436,6 +2147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bring your controller"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj swojego kontrolera"
           }
         },
         "zh-Hans" : {
@@ -1455,6 +2172,12 @@
             "value" : "Your Xbox,\non the big screen"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój Xbox,\nna dużym ekranie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1470,6 +2193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign in with Xbox"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się do Xbox"
           }
         },
         "zh-Hans" : {
@@ -1489,6 +2218,12 @@
             "value" : "Stream games from your console or the cloud."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przesyłaj gry z konsoli lub chmury."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1504,6 +2239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ isn’t affiliated with or endorsed by Microsoft. Xbox is a trademark of the Microsoft group of companies."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ nie jest powiązany z Microsoft ani wspierany przez Microsoft. Xbox jest znakiem towarowym grupy spółek Microsoft."
           }
         },
         "zh-Hans" : {

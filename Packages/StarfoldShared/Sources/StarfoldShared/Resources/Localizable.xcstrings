@@ -11,6 +11,12 @@
             "value" : "Available"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostępne"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27,6 +33,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Free to play"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry bezpłatne"
           }
         },
         "zh-Hans" : {
@@ -47,6 +59,12 @@
             "value" : "Loading…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65,6 +83,12 @@
             "value" : "Unavailable"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedostępne"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Free-to-play games"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry bezpłatne"
           }
         },
         "zh-Hans" : {
@@ -113,6 +143,36 @@
             }
           }
         },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gra"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gry"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gier"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gry"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not available"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedostępne"
           }
         },
         "zh-Hans" : {
@@ -149,6 +215,12 @@
             "value" : "Turn Off"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłącz"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -165,6 +237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wake Up"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz"
           }
         },
         "zh-Hans" : {
@@ -185,6 +263,12 @@
             "value" : "Off"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłączona"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włączona"
           }
         },
         "zh-Hans" : {
@@ -221,6 +311,12 @@
             "value" : "Sleeping"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uśpiona"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -237,6 +333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unavailable"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedostępna"
           }
         },
         "zh-Hans" : {
@@ -257,6 +359,12 @@
             "value" : "Developer"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Producent"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Genres"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gatunki"
           }
         },
         "zh-Hans" : {
@@ -293,6 +407,12 @@
             "value" : "Released"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data wydania"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -309,6 +429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Favorites"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj do ulubionych"
           }
         },
         "zh-Hans" : {
@@ -329,6 +455,12 @@
             "value" : "Remove from Favorites"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń z ulubionych"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controller"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroler"
           }
         },
         "zh-Hans" : {
@@ -365,6 +503,12 @@
             "value" : "Touch"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sterowanie dotykowe"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Games"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie gry"
           }
         },
         "zh-Hans" : {
@@ -401,6 +551,12 @@
             "value" : "Results"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyniki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check that Remote features are on, then try again."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź, czy funkcje zdalne są włączone, a następnie spróbuj ponownie."
           }
         },
         "zh-Hans" : {
@@ -437,6 +599,12 @@
             "value" : "Couldn’t reach %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć z %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -453,6 +621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue Playing"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj grę"
           }
         },
         "zh-Hans" : {
@@ -473,6 +647,12 @@
             "value" : "Favorites"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulubione"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leaving"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wkrótce znika"
           }
         },
         "zh-Hans" : {
@@ -509,6 +695,12 @@
             "value" : "Leaving Soon"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wkrótce znikają"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -525,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recently Added"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnio dodane"
           }
         },
         "zh-Hans" : {
@@ -545,6 +743,12 @@
             "value" : "Name"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwa"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -561,6 +765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recently Played"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnio grane"
           }
         },
         "zh-Hans" : {
@@ -581,6 +791,12 @@
             "value" : "You’re offline."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak połączenia z internetem."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -597,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox isn’t responding right now. Try again in a few minutes."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usługa Xbox teraz nie odpowiada. Spróbuj ponownie za kilka minut."
           }
         },
         "zh-Hans" : {
@@ -617,6 +839,12 @@
             "value" : "Couldn’t reach Xbox."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć z Xbox."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aurora"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zorza"
           }
         },
         "zh-Hans" : {
@@ -653,6 +887,12 @@
             "value" : "Nebula"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mgławica"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -669,6 +909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Color"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolor"
           }
         },
         "zh-Hans" : {
@@ -689,6 +935,12 @@
             "value" : "Sunrise"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wschód słońca"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatic"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatycznie"
           }
         },
         "zh-Hans" : {
@@ -725,6 +983,12 @@
             "value" : "%lld Mbps"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Mb/s"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -741,6 +1005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "System"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemowy"
           }
         },
         "zh-Hans" : {
@@ -761,6 +1031,12 @@
             "value" : "Automatic"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatyczna"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -774,6 +1050,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1440p (Game Pass Ultimate)"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1440p (Game Pass Ultimate)"
@@ -797,6 +1079,12 @@
             "value" : "1440p"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1440p"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -810,6 +1098,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1080p"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1080p"
@@ -833,6 +1127,12 @@
             "value" : "720p"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "720p"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -849,6 +1149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sign-in was declined."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logowanie zostało odrzucone."
           }
         },
         "zh-Hans" : {
@@ -869,6 +1175,12 @@
             "value" : "Couldn’t sign in: %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się zalogować: %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -885,6 +1197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signed in"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zalogowano"
           }
         },
         "zh-Hans" : {
@@ -905,6 +1223,12 @@
             "value" : "Signing in…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logowanie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -923,6 +1247,12 @@
             "value" : "Hundreds of games, nothing to download."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setki gier bez pobierania."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -936,6 +1266,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox Cloud Gaming"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox Cloud Gaming"
@@ -959,6 +1295,12 @@
             "value" : "Couldn’t connect to Xbox Cloud Gaming. Turn off any VPN, then try again. A firewall, like at work or school, may block cloud gaming."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć z Xbox Cloud Gaming. Wyłącz VPN, jeśli go używasz, i spróbuj ponownie. Zapora sieciowa, np. w pracy lub szkole, może blokować gry w chmurze."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -975,6 +1317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox Cloud Gaming couldn’t start the game in time. Try again in a few minutes."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xbox Cloud Gaming nie zdążył uruchomić gry. Spróbuj ponownie za kilka minut."
           }
         },
         "zh-Hans" : {
@@ -995,6 +1343,12 @@
             "value" : "Couldn’t connect to your console. Turn off any VPN, then try again. Away from home, a router or firewall may block remote play."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć z konsolą. Wyłącz VPN, jeśli go używasz, i spróbuj ponownie. Poza domem router lub zapora sieciowa mogą blokować grę zdalną."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your console didn’t answer. Make sure it’s on or asleep, not in Energy-saving mode, then try again."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konsola nie odpowiada. Upewnij się, że jest włączona lub uśpiona, a nie w trybie oszczędzania energii, i spróbuj ponownie."
           }
         },
         "zh-Hans" : {
@@ -1031,6 +1391,12 @@
             "value" : "Your console is offline. Make sure it’s on or asleep and signed in."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konsola jest offline. Upewnij się, że jest włączona lub uśpiona, a konto jest zalogowane."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,6 +1413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your console is still closing the last stream. Try again in a few seconds."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konsola nadal kończy poprzednią transmisję. Spróbuj ponownie za kilka sekund."
           }
         },
         "zh-Hans" : {
@@ -1067,6 +1439,12 @@
             "value" : "This game is still starting from your last try. Wait a moment, then try again."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gra nadal się uruchamia po poprzedniej próbie. Poczekaj chwilę i spróbuj ponownie."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1083,6 +1461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This game needs Xbox Game Pass."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta gra wymaga Xbox Game Pass."
           }
         },
         "zh-Hans" : {
@@ -1103,6 +1487,12 @@
             "value" : "Check your network, then try again."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź połączenie sieciowe i spróbuj ponownie."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1121,6 +1511,12 @@
             "value" : "Remote play is off. Turn on Remote features on your Xbox."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gra zdalna jest wyłączona. Włącz funkcje zdalne na konsoli Xbox."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1134,6 +1530,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@"
@@ -1157,6 +1559,12 @@
             "value" : "OK"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1173,6 +1581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekst"
           }
         },
         "zh-Hans" : {
@@ -1193,6 +1607,12 @@
             "value" : "Connection lost"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utracono połączenie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1209,6 +1629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connection failed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się połączyć"
           }
         },
         "zh-Hans" : {
@@ -1229,6 +1655,12 @@
             "value" : "Session ended"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesja zakończona"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1245,6 +1677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stream ended while you were away"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmisja zakończyła się podczas nieobecności"
           }
         },
         "zh-Hans" : {
@@ -1265,6 +1703,12 @@
             "value" : "Stream ended"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transmisja zakończona"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1281,6 +1725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This Mac can’t display the stream (Metal is unavailable)."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten Mac nie może wyświetlić transmisji (Metal jest niedostępny)."
           }
         },
         "zh-Hans" : {
@@ -1301,6 +1751,12 @@
             "value" : "Your sign-in expired. Sign in again to keep playing."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesja logowania wygasła. Zaloguj się ponownie, aby kontynuować grę."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1319,6 +1775,12 @@
             "value" : "Delete"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1332,6 +1794,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esc"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esc"
@@ -1355,6 +1823,12 @@
             "value" : "Shift"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shift"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1371,6 +1845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Return"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter"
           }
         },
         "zh-Hans" : {
@@ -1391,6 +1871,12 @@
             "value" : "Space"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spacja"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1404,6 +1890,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tab"
@@ -1427,6 +1919,12 @@
             "value" : "Low Latency"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niskie opóźnienie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1443,6 +1941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standard"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardowy"
           }
         },
         "zh-Hans" : {
@@ -1463,6 +1967,12 @@
             "value" : "Fill"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypełnij"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1479,6 +1989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fit"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopasuj"
           }
         },
         "zh-Hans" : {
@@ -1499,6 +2015,12 @@
             "value" : "Scale"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skaluj"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1515,6 +2037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "High"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysokie"
           }
         },
         "zh-Hans" : {
@@ -1535,6 +2063,12 @@
             "value" : "Low"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niskie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +2085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medium"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Średnie"
           }
         },
         "zh-Hans" : {
@@ -1571,6 +2111,12 @@
             "value" : "Off"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wył."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1587,6 +2133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direct Stereo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpośrednie stereo"
           }
         },
         "zh-Hans" : {
@@ -1607,6 +2159,12 @@
             "value" : "Follow Window"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podążaj za oknem"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1623,6 +2181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ Mbps"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Mb/s"
           }
         },
         "zh-Hans" : {
@@ -1643,6 +2207,12 @@
             "value" : "%@ fps"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kl./s"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1656,6 +2226,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≈ %@"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "≈ %@"
@@ -1679,6 +2255,12 @@
             "value" : "Lowered from %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obniżono z %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1692,6 +2274,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ethernet"
+          }
+        },
+        "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ethernet"
@@ -1715,6 +2303,12 @@
             "value" : "Internet"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1731,6 +2325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Local network"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieć lokalna"
           }
         },
         "zh-Hans" : {
@@ -1751,6 +2351,12 @@
             "value" : "Relay"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pośrednik"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1767,6 +2373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · Automatic"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Automatyczna"
           }
         },
         "zh-Hans" : {
@@ -1787,6 +2399,12 @@
             "value" : "Bitrate"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przepływność"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1803,6 +2421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codec"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodek"
           }
         },
         "zh-Hans" : {
@@ -1823,6 +2447,12 @@
             "value" : "Decode"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dekodowanie"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1839,6 +2469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Display"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyświetlanie"
           }
         },
         "zh-Hans" : {
@@ -1859,6 +2495,12 @@
             "value" : "Dynamic range"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakres dynamiczny"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1875,6 +2517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Frame rate"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczba klatek na sekundę"
           }
         },
         "zh-Hans" : {
@@ -1895,6 +2543,12 @@
             "value" : "Generated frames"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygenerowane klatki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1911,6 +2565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jitter buffer"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bufor jittera"
           }
         },
         "zh-Hans" : {
@@ -1931,6 +2591,12 @@
             "value" : "Network"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieć"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,6 +2613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Packet loss"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utrata pakietów"
           }
         },
         "zh-Hans" : {
@@ -1967,6 +2639,12 @@
             "value" : "Resolution"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozdzielczość"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1983,6 +2661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Round trip"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czas obiegu (RTT)"
           }
         },
         "zh-Hans" : {
@@ -2003,6 +2687,12 @@
             "value" : "Upscaled"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeskalowano"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2019,6 +2709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SDR → HDR tone mapping"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapowanie tonów SDR → HDR"
           }
         },
         "zh-Hans" : {
@@ -2039,6 +2735,12 @@
             "value" : "Connecting…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Łączenie…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2055,6 +2757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In line — about %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W kolejce — około %@"
           }
         },
         "zh-Hans" : {
@@ -2075,6 +2783,12 @@
             "value" : "Waiting in line…"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekiwanie w kolejce…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2091,6 +2805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current time"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualna godzina"
           }
         },
         "zh-Hans" : {
@@ -2110,6 +2830,12 @@
             "value" : "A button"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk A"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2125,6 +2851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "B button"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk B"
           }
         },
         "zh-Hans" : {
@@ -2144,6 +2876,12 @@
             "value" : "Directional pad"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krzyżak"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2159,6 +2897,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xbox button"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk Xbox"
           }
         },
         "zh-Hans" : {
@@ -2178,6 +2922,12 @@
             "value" : "Left bumper"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewy przycisk LB"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2193,6 +2943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Left stick"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewa gałka"
           }
         },
         "zh-Hans" : {
@@ -2212,6 +2968,12 @@
             "value" : "Left stick press"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wciśnięcie lewej gałki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2227,6 +2989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Left trigger"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewy spust LT"
           }
         },
         "zh-Hans" : {
@@ -2246,6 +3014,12 @@
             "value" : "Menu button"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk Menu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2261,6 +3035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Right bumper"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prawy przycisk RB"
           }
         },
         "zh-Hans" : {
@@ -2280,6 +3060,12 @@
             "value" : "Right stick"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prawa gałka"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2295,6 +3081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Right stick press"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wciśnięcie prawej gałki"
           }
         },
         "zh-Hans" : {
@@ -2314,6 +3106,12 @@
             "value" : "Right trigger"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prawy spust RT"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2329,6 +3127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View button"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk widoku"
           }
         },
         "zh-Hans" : {
@@ -2348,6 +3152,12 @@
             "value" : "X button"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk X"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2363,6 +3173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Y button"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przycisk Y"
           }
         },
         "zh-Hans" : {
@@ -2382,6 +3198,12 @@
             "value" : "Always"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawsze"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2399,6 +3221,12 @@
             "value" : "Off"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wył."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2414,6 +3242,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On Touch"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po dotknięciu"
           }
         },
         "zh-Hans" : {

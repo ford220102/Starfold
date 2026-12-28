@@ -19,13 +19,20 @@ struct ControllerPrompt: View {
 
     var body: some View {
         VStack(spacing: dimensions.spaceXXLarge) {
-            Image(systemName: "gamecontroller").font(.largeTitle)
+            Image(systemName: hasController ? "gamecontroller.fill" : "gamecontroller")
+                .font(.largeTitle)
 
-            Text("controller.missing.title").font(.title.bold())
-
-            Text("controller.missing.instructions")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            if hasController {
+                Text("controller.prompt.connected").font(.title.bold())
+            } else {
+                Text("controller.missing.title").font(.title.bold())
+                Text("controller.missing.instructions")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Text("controller.power.instructions")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
 
             primaryButton
 

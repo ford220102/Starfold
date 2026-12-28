@@ -22,10 +22,26 @@ public final class SystemDialogsViewModel {
     }
 
     public func changeText(to newText: String) {
-        text = String(newText.prefix(presentedDialog?.maxTextLength ?? newText.count))
+        guard let dialog = presentedDialog else { return }
+
+        changeText(to: newText, for: dialog)
+    }
+
+    public func changeText(to newText: String, for dialog: SystemDialogRequest) {
+        guard presentedDialog == dialog, case .keyboard = dialog.kind else { return }
+
+        text = limitedText(newText, for: dialog)
+    }
+
+    private func limitedText(_ value: String, for dialog: SystemDialogRequest) -> String {
+        guard let limit = dialog.maxTextLength, limit >= 0 else { return value }
+
+        return String(value.prefix(limit))
     }
 
     public func answer(_ dialog: SystemDialogRequest, buttonIndex: Int) {
+        guard presentedDialog == dialog, buttons(of: dialog).contains(where: { $0.index == buttonIndex }) else { return }
+
         remove(id: dialog.id)
 
         guard let streamConnection else { return }
@@ -34,10 +50,14 @@ public final class SystemDialogsViewModel {
     }
 
     public func submitText(for dialog: SystemDialogRequest) {
-        answerKeyboard(dialog, text: text)
+        guard presentedDialog == dialog, case .keyboard = dialog.kind else { return }
+
+        answerKeyboard(dialog, text: limitedText(text, for: dialog))
     }
 
     private func answerKeyboard(_ dialog: SystemDialogRequest, text: String?) {
+        guard presentedDialog == dialog, case .keyboard = dialog.kind else { return }
+
         remove(id: dialog.id)
 
         guard let streamConnection else { return }
@@ -46,6 +66,8 @@ public final class SystemDialogsViewModel {
     }
 
     public func cancel(_ dialog: SystemDialogRequest) {
+        guard presentedDialog == dialog else { return }
+
         switch dialog.kind {
         case .message(_, _, _, _, let cancelIndex?): answer(dialog, buttonIndex: cancelIndex)
         case .message(_, _, _, _, nil): break
@@ -93,6 +115,8 @@ public final class SystemDialogsViewModel {
     }
 
     func add(_ dialog: SystemDialogRequest) {
+        guard !dialog.id.isEmpty, !dialogQueue.contains(where: { $0.id == dialog.id }) else { return }
+
         dialogQueue.append(dialog)
 
         draftTextForPresentedDialog()
@@ -102,7 +126,7 @@ public final class SystemDialogsViewModel {
         guard draftedDialogID != presentedDialog?.id else { return }
 
         draftedDialogID = presentedDialog?.id
-        text = presentedDialog?.defaultText ?? ""
+        text = presentedDialog.map { limitedText($0.defaultText, for: $0) } ?? ""
     }
 
     func remove(id: String) {

@@ -29,6 +29,12 @@ public final class ControllerHub {
     private let log = Logger(category: .controllers)
 
     private var controllerSlots: [ObjectIdentifier: UInt8] = [:]
+    private struct PhysicalAttachment {
+        let gamepad: GCExtendedGamepad
+        let token: ControllerAttachmentToken
+    }
+
+    private var physicalAttachments: [ObjectIdentifier: PhysicalAttachment] = [:]
     private var touchControllerID: ObjectIdentifier?
     private var rumblePlayers: [ObjectIdentifier: RumblePlayer] = [:]
     private var deviceRumble: RumblePlayer?
@@ -89,7 +95,7 @@ public final class ControllerHub {
         let current = GCController.controllers()
         let currentIDs = Set(current.map(ObjectIdentifier.init))
 
-        for id in controllerSlots.keys where !currentIDs.contains(id) {
+        for id in Array(controllerSlots.keys) where !currentIDs.contains(id) {
             detach(id)
         }
 
@@ -106,6 +112,11 @@ public final class ControllerHub {
 
     private func detach(_ id: ObjectIdentifier) {
         guard let slot = controllerSlots.removeValue(forKey: id) else { return }
+
+        if let attachment = physicalAttachments.removeValue(forKey: id) {
+            attachment.token.invalidate()
+            attachment.gamepad.valueChangedHandler = nil
+        }
 
         rumblePlayers[id]?.stop()
         rumblePlayers[id] = nil
@@ -172,7 +183,9 @@ public final class ControllerHub {
 
         controllerSlots[id] = slot
 
-        startReading(gamepad, of: controller, slot: slot)
+        let token = ControllerAttachmentToken()
+        physicalAttachments[id] = PhysicalAttachment(gamepad: gamepad, token: token)
+        startReading(gamepad, of: controller, slot: slot, token: token)
 
         if let player = RumblePlayer(controller: controller) {
             rumblePlayers[id] = player
@@ -197,7 +210,8 @@ public final class ControllerHub {
     private func startReading(
         _ gamepad: GCExtendedGamepad,
         of controller: GCController,
-        slot: UInt8
+        slot: UInt8,
+        token: ControllerAttachmentToken
     ) {
         inputDestination.prepare(gamepad)
 
@@ -205,11 +219,13 @@ public final class ControllerHub {
 
         let inputDestination = inputDestination
         gamepad.valueChangedHandler = { @Sendable gamepad, _ in
+            guard token.isActive else { return }
             inputDestination.update(slot: slot, state: GamepadState(reading: gamepad))
         }
 
         nonisolated(unsafe) let initialGamepad = gamepad
         inputQueue.async {
+            guard token.isActive else { return }
             inputDestination.attach(slot: slot, gamepad: initialGamepad)
         }
     }
@@ -291,5 +307,18 @@ public final class ControllerHub {
         }
 
         deviceRumble?.stop()
+    }
+}
+
+/// A handler queued by a disconnected controller cannot feed the slot that
+/// a newly connected controller may now own. Each attachment has its own token.
+final class ControllerAttachmentToken: @unchecked Sendable {
+    private let lock = NSLock()
+    private var active = true
+
+    var isActive: Bool { lock.withLock { active } }
+
+    func invalidate() {
+        lock.withLock { active = false }
     }
 }

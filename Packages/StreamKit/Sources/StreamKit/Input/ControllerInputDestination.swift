@@ -14,7 +14,11 @@ enum ControllerInputDestination: Sendable {
     func prepare(_ gamepad: GCExtendedGamepad) {
         switch self {
         case .router:
+            #if os(tvOS)
+            gamepad.buttonHome?.preferredSystemGestureState = .enabled
+            #else
             gamepad.buttonHome?.preferredSystemGestureState = .disabled
+            #endif
             gamepad.buttonMenu.preferredSystemGestureState = .disabled
             gamepad.buttonOptions?.preferredSystemGestureState = .disabled
         case .gated:

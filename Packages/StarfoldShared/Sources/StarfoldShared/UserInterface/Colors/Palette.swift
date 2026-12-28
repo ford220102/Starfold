@@ -56,6 +56,25 @@ public struct Palette: Identifiable, Equatable, Sendable {
             night = .init(0x0B0A1E)
             nightRaised = .init(0x1B1640)
         case .aurora:
+            #if os(tvOS)
+            sky = .init(
+                top: .init(0x071109),
+                bottom: .init(0x122616),
+                glow: .init(tint: .init(0x107C10), strength: 0.4),
+                ribbons: .init(
+                    first: .init(0x107C10),
+                    second: .init(0x2BAD2B),
+                    third: .init(0x71D365),
+                    strength: 0.6
+                )
+            )
+            primary = [.init(0x107C10)]
+            primaryLabel = .init(0xFFFFFF)
+            hasPrimaryGlow = false
+            accent = .init(0x8BEE75)
+            night = .init(0x0B100C)
+            nightRaised = .init(0x17231A)
+            #else
             sky = .init(
                 top: .init(0x05141A),
                 bottom: .init(0x0A2229),
@@ -70,11 +89,6 @@ public struct Palette: Identifiable, Equatable, Sendable {
             primary = [.init(0x0A8470)]
             primaryLabel = .init(0xFFFFFF)
             hasPrimaryGlow = false
-            #if os(tvOS)
-            accent = .init(0x73E85B)
-            night = .init(0x0B100C)
-            nightRaised = .init(0x17231A)
-            #else
             accent = .init(0x3DDBB0)
             night = .init(0x05141A)
             nightRaised = .init(0x0C2830)

@@ -13,7 +13,7 @@ struct ControllerMissingStatus: View {
     var body: some View {
         MessageView(
             title: "controller.missing.title",
-            message: Text("controller.missing.instructions"),
+            message: Text("controller.power.instructions"),
             actionLabel: "controller.missing.checkAgain",
             onAction: onCheckAgain
         )

@@ -9,6 +9,13 @@ import GameController
 
 extension GamepadState {
     init(reading gamepad: GCExtendedGamepad) {
+        #if os(tvOS)
+        let homeButton: GCControllerButtonInput? = gamepad.buttonHome.flatMap { button in
+            button.isBoundToSystemGesture ? nil : button
+        }
+        #else
+        let homeButton = gamepad.buttonHome
+        #endif
         let elements: [(GamepadButton, GCControllerButtonInput?)] = [
             (.a, gamepad.buttonA),
             (.b, gamepad.buttonB),
@@ -20,7 +27,7 @@ extension GamepadState {
             (.rightThumb, gamepad.rightThumbstickButton),
             (.menu, gamepad.buttonMenu),
             (.view, gamepad.buttonOptions),
-            (.nexus, gamepad.buttonHome),
+            (.nexus, homeButton),
             (.dpadUp, gamepad.dpad.up),
             (.dpadDown, gamepad.dpad.down),
             (.dpadLeft, gamepad.dpad.left),

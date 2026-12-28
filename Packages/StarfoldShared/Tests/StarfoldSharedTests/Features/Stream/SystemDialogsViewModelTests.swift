@@ -146,6 +146,50 @@ struct SystemDialogsViewModelTests {
     }
 
     @Test
+    func duplicateOrEmptyTransactionIDsDoNotOpenAnotherPrompt() {
+        let dialogs = makeDialogs(showing: textPrompt)
+        dialogs.add(textPrompt)
+        dialogs.add(SystemDialogRequest(id: "", kind: textPrompt.kind))
+        #expect(dialogs.dialogQueue == [textPrompt])
+    }
+
+    @Test
+    func stalePromptCannotEditOrSubmitTheNextPrompt() {
+        let dialogs = makeDialogs(showing: textPrompt)
+        let next = SystemDialogRequest(id: "next", kind: .keyboard(title: "Next", description: "", defaultText: "Polska", maxLength: 10))
+        dialogs.add(next)
+        dialogs.remove(id: textPrompt.id)
+        dialogs.changeText(to: "stale", for: textPrompt)
+        dialogs.submitText(for: textPrompt)
+        dialogs.cancel(textPrompt)
+        #expect(dialogs.presentedDialog == next)
+        #expect(dialogs.text == "Polska")
+    }
+
+    @Test
+    func serverLengthAndPolishCharactersAreHandledSafely() {
+        let prompt = SystemDialogRequest(id: "pl", kind: .keyboard(title: "Wiadomość", description: "", defaultText: "Zażółć", maxLength: 4))
+        let dialogs = makeDialogs(showing: prompt)
+        #expect(dialogs.text == "Zażó")
+        dialogs.changeText(to: "ąęćłń", for: prompt)
+        #expect(dialogs.text == "ąęćł")
+        let negative = SystemDialogRequest(id: "negative", kind: .keyboard(title: "Text", description: "", defaultText: "", maxLength: -1))
+        dialogs.remove(id: prompt.id)
+        dialogs.add(negative)
+        dialogs.changeText(to: "Żółć", for: negative)
+        #expect(dialogs.text == "Żółć")
+    }
+
+    @Test
+    func nonCurrentOrOutOfRangeMessageAnswerIsIgnored() {
+        let dialogs = makeDialogs(showing: message)
+        dialogs.add(notice)
+        dialogs.answer(notice, buttonIndex: 0)
+        dialogs.answer(message, buttonIndex: 2)
+        #expect(dialogs.dialogQueue == [message, notice])
+    }
+
+    @Test
     func textFieldTitleWhenTheGameGivesNoneThenIsNotEmpty() {
         // Given
         let dialogs = SystemDialogsViewModel()

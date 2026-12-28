@@ -12,6 +12,7 @@ import XboxKit
 final class AccountServiceStub: AccountService {
     var savedAccounts: [SignedInAccount] = []
     var profile: Result<XboxProfile, Error> = .success(.dummy)
+    var signOutFailure: Error?
     var prompts: [Result<DeviceCodePrompt, Error>] = []
     var completions: [Result<SignedInAccount, Error>] = []
     private(set) var signInRequests = 0
@@ -46,6 +47,7 @@ final class AccountServiceStub: AccountService {
     }
 
     func signOut(_ account: SignedInAccount) throws {
+        if let signOutFailure { throw signOutFailure }
         signedOutIDs.append(account.id)
         savedAccounts.removeAll { $0.id == account.id }
     }

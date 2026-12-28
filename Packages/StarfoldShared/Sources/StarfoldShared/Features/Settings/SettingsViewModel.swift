@@ -281,6 +281,10 @@ public final class SettingsViewModel {
         await sessionController?.restartStream()
     }
 
+    public func checkControllers() {
+        controllerHub.checkControllers()
+    }
+
     public func testRumble(on controller: ConnectedController) {
         controllerHub.testRumble(slot: controller.slot)
     }
@@ -301,8 +305,18 @@ public final class SettingsViewModel {
         await sessionController?.switchAccount(to: choice.id)
     }
 
-    public func signOut() {
-        sessionController?.signOut()
+    @discardableResult
+    public func signOut() -> Bool {
+        sessionController?.signOut() ?? false
+    }
+
+    // Apple TV keeps the account available until an existing stream has
+    // stopped, so its remote cleanup does not lose its authorization token.
+    public func signOutAfterEndingStream() async -> Bool {
+        guard let sessionController, let id = sessionController.activeAccountID else { return false }
+        await sessionController.endStream()
+        guard sessionController.activeAccountID == id else { return false }
+        return sessionController.signOut()
     }
 
     public func title(ofBitrate bitrate: Int) -> LocalizedStringResource {

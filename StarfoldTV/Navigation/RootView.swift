@@ -77,6 +77,13 @@ struct RootView: View {
         }
         .onOpenURL { url in open(url, presenter: presenter) }
         .onChange(of: appViewModel.sessionState) { followPendingLink(presenter) }
+        .onChange(of: appViewModel.activeAccountID) { oldID, newID in
+            guard let oldID, oldID != newID else { return }
+            // Never play a pending console/game using the newly selected account.
+            pendingLink = nil
+            libraryPath.removeAll()
+            Task { await presenter.end() }
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in apply(phase, presenter: presenter) }
     }
 

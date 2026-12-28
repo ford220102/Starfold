@@ -15,10 +15,18 @@ struct ControllerSettingsSection: View {
     var body: some View {
         Section("settings.controllers.header") {
             if settingsViewModel.isControllerMissing {
-                Text("controller.missing.instructions").foregroundStyle(.secondary)
+                Label("controller.status.disconnected", systemImage: "gamecontroller")
+                    .foregroundStyle(.secondary)
+                Button("controller.missing.checkAgain") { settingsViewModel.checkControllers() }
+            } else {
+                Label("controller.status.connected", systemImage: "checkmark.circle.fill")
+                ForEach(settingsViewModel.connectedControllers) { row(for: $0) }
             }
 
-            ForEach(settingsViewModel.connectedControllers) { row(for: $0) }
+            Text("controller.power.instructions")
+                .foregroundStyle(.secondary)
+            Text("controller.guide.instructions")
+                .foregroundStyle(.secondary)
 
             Toggle("settings.controllers.rumble", isOn: $settingsViewModel.isRumbleEnabled)
         }

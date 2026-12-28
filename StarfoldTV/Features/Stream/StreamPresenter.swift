@@ -158,6 +158,8 @@ final class StreamPresenter {
 
     func end() async {
         restartRequest += 1
+        target = nil
+        isControllerPromptPresented = false
 
         await finish()
     }

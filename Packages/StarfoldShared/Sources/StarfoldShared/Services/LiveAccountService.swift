@@ -71,8 +71,10 @@ final class LiveAccountService: AccountService {
     }
 
     func signOut(_ account: SignedInAccount) throws {
-        xboxAccounts[account.id] = nil
-
+        // Delete the stored credentials first. A failed Keychain deletion must
+        // not leave the UI claiming success while the account remains restorable.
         try accountStore.signOut(xuid: account.id)
+
+        xboxAccounts[account.id] = nil
     }
 }

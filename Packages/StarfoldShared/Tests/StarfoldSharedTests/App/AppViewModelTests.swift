@@ -189,6 +189,67 @@ struct AppViewModelTests {
     }
 
     @Test
+    func signOutFailureThenKeepsTheActualSavedAccountVisible() async {
+        let harness = makeHarness(accounts: ["1111": "First", "2222": "Second"], lastUsed: "1111")
+        await harness.appViewModel.restore()
+        harness.accountService.signOutFailure = XboxAccountError.signInRequired
+
+        #expect(!harness.appViewModel.signOut())
+        #expect(harness.appViewModel.activeAccountID == "1111")
+        #expect(harness.appViewModel.sessionState == .signedIn)
+        #expect(harness.appViewModel.accounts.count == 2)
+        #expect(harness.accountService.savedAccounts.count == 2)
+    }
+
+    @Test
+    func delayedCallbacksFromPreviousAccountCannotExpireOrPlayTheNextAccount() async {
+        let harness = makeHarness(accounts: ["1111": "First", "2222": "Second"], lastUsed: "1111")
+        let app = harness.appViewModel
+        await app.restore()
+        let oldHome = app.homeViewModel
+        let oldLibrary = app.libraryViewModel
+        var requested: [StreamTarget] = []
+        app.onPlayRequest = { requested.append($0) }
+        app.isSignInExpired = true
+
+        await app.switchAccount(to: "2222")
+        oldHome?.onSignInRequired()
+        oldLibrary?.onSignInRequired()
+        oldHome?.onPlay(livingRoom)
+        oldLibrary?.onPlay(.cloud(titleID: "OLD", name: "Old"))
+
+        #expect(app.activeAccountID == "2222")
+        #expect(!app.isSignInExpired)
+        #expect(requested.isEmpty)
+    }
+
+    @Test
+    func switchingAccountsStopsOldStreamBeforePlayingWithNewAccount() async {
+        let harness = AppHarness()
+        let first = StreamServiceStub()
+        let second = StreamServiceStub()
+        first.updates = [.phase(.streaming)]
+        second.updates = [.phase(.streaming)]
+        harness.accountService.savedAccounts = [
+            .dummy(id: "1111", gamertag: "First", streamService: first),
+            .dummy(id: "2222", gamertag: "Second", streamService: second),
+        ]
+        let app = harness.appViewModel
+        await app.restore()
+        await app.play(livingRoom)
+        #expect(await Eventually().holds { app.streamViewModel?.isStreaming == true })
+        let old = app.streamViewModel
+
+        await app.switchAccount(to: "2222")
+        #expect(app.streamViewModel == nil)
+        await app.play(livingRoom)
+        #expect(await Eventually().holds { app.streamViewModel?.isStreaming == true })
+        #expect(first.connection?.stopReasons == [.userStopped])
+        #expect(app.streamViewModel !== old)
+        #expect(second.connectedTargets == [livingRoom])
+    }
+
+    @Test
     func playThenConnectsTheAccountsStreamToTheTarget() async {
         // Given
         let streams = StreamServiceStub()

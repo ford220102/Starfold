@@ -12,6 +12,7 @@ protocol SessionControlling: AnyObject {
     var needsStreamRestartForSettings: Bool { get }
 
     func switchAccount(to id: String) async
-    func signOut()
+    @discardableResult func signOut() -> Bool
+    func endStream() async
     func restartStream() async
 }

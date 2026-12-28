@@ -52,6 +52,7 @@ jobs:
             case "$edition" in remote) label='Starfold Remote';; cloud) label='Starfold Cloud';; esac
             bundle="net.ford220102.starfold.visualqa.$edition"
             derived="$RUNNER_TEMP/preview-$edition"
+            python3 scripts/select-tv-icon.py --edition "$edition"
             xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
               -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=x86_64 \
               -derivedDataPath "$derived" \
@@ -60,13 +61,14 @@ jobs:
               "STARFOLD_TV_DISPLAY_NAME=$label" "STARFOLD_TV_SCHEME=starfold-visualqa-$edition" build
             app="$derived/Build/Products/Debug-appletvsimulator/Starfold.app"
             test -f "$app/Info.plist"
+            python3 scripts/localize-tv-display-name.py --edition "$edition" --app "$app"
             test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = "$bundle"
             binary="$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")"
             test "$(lipo -archs "$app/$binary")" = x86_64
             test ! -e "$app/Frameworks/LiveKitWebRTC.framework"
             ! otool -L "$app/$binary" | grep -i LiveKitWebRTC
             xcrun simctl install "$TV_SIM" "$app"
-            xcrun simctl launch "$TV_SIM" "$bundle"
+            xcrun simctl launch "$TV_SIM" "$bundle" -AppleLanguages \(pl\) -AppleLocale pl_PL
             sleep 12
             xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-preview.png"
             sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-preview.png"

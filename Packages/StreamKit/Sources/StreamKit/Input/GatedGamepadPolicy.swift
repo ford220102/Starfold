@@ -32,6 +32,13 @@ struct GatedGamepadPolicy {
         return Output(states: neutral, shouldClearPendingInput: true)
     }
 
+    /// Reconnecting while holding a button must not produce a phantom press.
+    /// Keep a barrier until each held control is released.
+    mutating func attach(_ source: GamepadSource, state: GamepadState) -> Output {
+        blockedGamepads[source] = state
+        return update(source, state: state)
+    }
+
     @discardableResult
     mutating func update(_ source: GamepadSource, state: GamepadState?) -> Output {
         guard let state else {

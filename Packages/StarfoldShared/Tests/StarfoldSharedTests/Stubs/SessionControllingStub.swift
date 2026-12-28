@@ -15,13 +15,20 @@ final class SessionControllingStub: SessionControlling {
     private(set) var switchedAccountIDs: [String] = []
     private(set) var signOutCount = 0
     private(set) var streamRestartCount = 0
+    private(set) var streamEndCount = 0
 
     func switchAccount(to id: String) async {
         switchedAccountIDs.append(id)
     }
 
-    func signOut() {
+    @discardableResult
+    func signOut() -> Bool {
         signOutCount += 1
+        return true
+    }
+
+    func endStream() async {
+        streamEndCount += 1
     }
 
     func restartStream() async {

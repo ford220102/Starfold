@@ -100,4 +100,38 @@ struct GatedGamepadPolicyTests {
         #expect(stillHeld.states[.touch] == GamepadState())
         #expect(padPress.states[.slot(0)] == GamepadState(buttons: [.a]))
     }
+
+    @Test
+    func reconnectQuarantinesHeldGuideAndOtherControlsUntilRelease() {
+        var policy = GatedGamepadPolicy()
+        policy.setPlaying(true)
+        policy.update(.slot(0), state: GamepadState(buttons: [.menu]))
+        #expect(policy.update(.slot(0), state: nil).removed == [.slot(0)])
+
+        let held = GamepadState(buttons: [.nexus, .a], leftStick: SIMD2(1, 0), leftTrigger: 1)
+        #expect(policy.attach(.slot(0), state: held).states[.slot(0)] == GamepadState())
+        #expect(policy.update(.slot(0), state: held).states[.slot(0)] == GamepadState())
+        #expect(policy.update(.slot(0), state: GamepadState()).states[.slot(0)] == GamepadState())
+        #expect(policy.update(.slot(0), state: held).states[.slot(0)] == held)
+    }
+
+    @Test
+    func reconnectBarrierDoesNotBlockAnotherController() {
+        var policy = GatedGamepadPolicy()
+        policy.setPlaying(true)
+        let held = GamepadState(buttons: [.nexus])
+        #expect(policy.attach(.slot(0), state: held).states[.slot(0)] == GamepadState())
+        #expect(policy.update(.slot(1), state: held).states[.slot(1)] == held)
+    }
+
+    @Test
+    func staleAttachmentTokenCannotReactivateAfterReconnect() {
+        let disconnected = ControllerAttachmentToken()
+        #expect(disconnected.isActive)
+        disconnected.invalidate()
+        let reconnected = ControllerAttachmentToken()
+        #expect(!disconnected.isActive)
+        #expect(reconnected.isActive)
+    }
+
 }

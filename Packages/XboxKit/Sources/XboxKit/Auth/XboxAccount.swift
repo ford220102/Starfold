@@ -15,6 +15,7 @@ public actor XboxAccount {
     private let tokenClient: XboxLiveTokenClient
     private let persist: @Sendable (StoredAccount) throws -> Void
     private let now: @Sendable () -> Date
+    private let isCurrent: @Sendable () -> Bool
     private let log = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "Starfold",
         category: "Account"
@@ -42,7 +43,8 @@ public actor XboxAccount {
         deviceCodeFlow: DeviceCodeFlow,
         tokenClient: XboxLiveTokenClient,
         persist: @escaping @Sendable (StoredAccount) throws -> Void,
-        now: @escaping @Sendable () -> Date
+        now: @escaping @Sendable () -> Date,
+        isCurrent: @escaping @Sendable () -> Bool = { true }
     ) {
         self.xuid = storedAccount.xuid
         self.storedAccount = storedAccount
@@ -50,6 +52,14 @@ public actor XboxAccount {
         self.tokenClient = tokenClient
         self.persist = persist
         self.now = now
+        self.isCurrent = isCurrent
+    }
+
+    private func requireCurrentAccount() throws {
+        // Refresh-token rotation can complete while a view task is cancelled.
+        // Persist a valid refresh for a retained account, but never for a
+        // removed or superseded generation.
+        guard isCurrent() else { throw XboxAccountError.signInRequired }
     }
 
     public func transferToken() async throws -> String {
@@ -58,13 +68,19 @@ public actor XboxAccount {
             throw XboxAccountError.signInRequired
         }
 
-        return try await tokenClient.transferToken(refreshToken: refreshToken)
+        let token = try await tokenClient.transferToken(refreshToken: refreshToken)
+        try requireCurrentAccount()
+        return token
     }
 
     private func validMicrosoftAccountToken() async throws -> MicrosoftAccountToken {
+        try requireCurrentAccount()
         switch (storedAccount.microsoftAccountToken.isValid(at: now()), refreshTask) {
         case (true, _): return storedAccount.microsoftAccountToken
-        case (false, let refreshTask?): return try await refreshTask.value
+        case (false, let refreshTask?):
+            let token = try await refreshTask.value
+            try requireCurrentAccount()
+            return token
         case (false, nil): return try await refreshMicrosoftAccountToken()
         }
     }
@@ -78,6 +94,7 @@ public actor XboxAccount {
 
         do {
             let refreshed = try await task.value
+            try requireCurrentAccount()
             storedAccount.microsoftAccountToken = refreshed
 
             save()
@@ -122,6 +139,7 @@ public actor XboxAccount {
     }
 
     private func invalidateStreamingToken(_ offering: StreamingOffering) {
+        guard isCurrent() else { return }
         storedAccount.streamingTokens[offering] = nil
 
         save()
@@ -145,6 +163,7 @@ public actor XboxAccount {
     }
 
     func webAuthorization() async throws -> String {
+        try requireCurrentAccount()
         if let cached = storedAccount.webToken, cached.isValid(at: now()) {
             return cached.authorizationHeader
         }
@@ -153,6 +172,7 @@ public actor XboxAccount {
             userToken: try await validUserToken(),
             relyingParty: .xboxLive
         )
+        try requireCurrentAccount()
         storedAccount.webToken = token
 
         if let gamertag = token.gamertag {
@@ -165,6 +185,7 @@ public actor XboxAccount {
     }
 
     private func validUserToken() async throws -> XboxToken {
+        try requireCurrentAccount()
         if let userToken, userToken.isValid(at: now()) {
             return userToken
         }
@@ -173,6 +194,7 @@ public actor XboxAccount {
         let token = try await tokenClient.userToken(
             microsoftAccessToken: microsoftToken.accessToken
         )
+        try requireCurrentAccount()
         userToken = token
         return token
     }
@@ -182,6 +204,7 @@ public actor XboxAccount {
     }
 
     private func streamingToken(_ offering: StreamingOffering) async throws -> StreamingToken {
+        try requireCurrentAccount()
         if let cached = storedAccount.streamingTokens[offering], cached.isValid(at: now()) {
             return cached
         }
@@ -190,6 +213,7 @@ public actor XboxAccount {
             gssvToken: try await validGSSVToken(),
             offering: offering
         )
+        try requireCurrentAccount()
         storedAccount.streamingTokens[offering] = token
 
         save()
@@ -198,6 +222,7 @@ public actor XboxAccount {
     }
 
     private func validGSSVToken() async throws -> XboxToken {
+        try requireCurrentAccount()
         if let cached = storedAccount.gssvToken, cached.isValid(at: now()) {
             return cached
         }
@@ -206,6 +231,7 @@ public actor XboxAccount {
             userToken: try await validUserToken(),
             relyingParty: .gssv
         )
+        try requireCurrentAccount()
         storedAccount.gssvToken = token
 
         save()
@@ -214,11 +240,13 @@ public actor XboxAccount {
     }
 
     func cloudStreamingToken() async throws -> StreamingToken {
+        try requireCurrentAccount()
         let isRecheckingGamePass = shouldRecheckGamePass
 
         if isRecheckingGamePass, let token = try? await streamingToken(.cloud),
             token.defaultRegion != nil
         {
+            try requireCurrentAccount()
             rememberCloudOffering(.cloud)
 
             return token
@@ -232,6 +260,7 @@ public actor XboxAccount {
             do {
                 let token = try await streamingToken(offering)
 
+                try requireCurrentAccount()
                 rememberCloudOffering(offering)
 
                 return token
@@ -240,6 +269,7 @@ public actor XboxAccount {
             }
         }
 
+        try requireCurrentAccount()
         forgetLapsedCloudOffering()
 
         throw lastError is XboxHTTPError ? XboxAccountError.cloudGamingUnavailable : lastError

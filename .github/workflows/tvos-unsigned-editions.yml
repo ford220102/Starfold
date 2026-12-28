@@ -1,5 +1,7 @@
 name: Build Starfold tvOS editions (unsigned)
 on:
+  push:
+    branches: [tvos-polish-v2-20261228]
   workflow_dispatch:
     inputs:
       runner:
@@ -10,6 +12,27 @@ on:
 permissions:
   contents: read
 jobs:
+  regression:
+    name: Native Swift package regression checks (macOS)
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain and Metal
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          if ! xcrun --sdk macosx metal --version; then
+            xcodebuild -downloadComponent metalToolchain
+          fi
+      - name: Account generation and credential rollback tests
+        run: swift test --package-path Packages/XboxKit --filter AccountStoreTests
+      - name: Reconnect and held-button input tests
+        run: swift test --package-path Packages/StreamKit --filter GatedGamepadPolicyTests
+      - name: Account switching, settings and virtual keyboard tests
+        run: swift test --package-path Packages/StarfoldShared --filter 'SystemDialogsViewModelTests|AppViewModelTests|SettingsViewModelTests'
   build:
     strategy:
       fail-fast: false
@@ -23,7 +46,7 @@ jobs:
             label: Starfold Cloud
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +72,7 @@ jobs:
           BUNDLE: ${{ matrix.bundle }}
         run: |
           set -euo pipefail
+          python3 scripts/select-tv-icon.py --edition "$EDITION"
           xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Release -sdk appletvos \
             -destination 'generic/platform=tvOS' ARCHS=arm64 -derivedDataPath "$RUNNER_TEMP/derived" \
             -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
@@ -56,6 +80,7 @@ jobs:
             "STARFOLD_TV_SCHEME=starfold-$EDITION" build
           app="$RUNNER_TEMP/derived/Build/Products/Release-appletvos/Starfold.app"
           test -f "$app/Info.plist"
+          python3 scripts/localize-tv-display-name.py --edition "$EDITION" --app "$app"
           mkdir -p "$RUNNER_TEMP/package/Payload" dist
           cp -R "$app" "$RUNNER_TEMP/package/Payload/"
           cp LICENSE THIRD_PARTY_NOTICES.md "$RUNNER_TEMP/package/"
@@ -72,6 +97,11 @@ jobs:
               assert a['CFBundleDisplayName']==os.environ['LABEL']
               assert a['StarfoldTVEdition']==os.environ['EDITION']
               assert a['CFBundleSupportedPlatforms']==['AppleTVOS']
+              local=plistlib.loads(z.read('Payload/Starfold.app/pl.lproj/InfoPlist.strings'))
+              assert local['CFBundleDisplayName']=={'remote':'Xbox – Gra zdalna','cloud':'Xbox – Granie w chmurze'}[os.environ['EDITION']]
+              assert 'Payload/Starfold.app/pl.lproj/Localizable.strings' in z.namelist()
+              assert any(n.endswith('/pl.lproj/Localizable.strings') and 'StarfoldShared' in n for n in z.namelist())
+              assert 'Payload/Starfold.app/Assets.car' in z.namelist()
               assert int(a['MinimumOSVersion'].split('.')[0])==26
               b=z.read('Payload/Starfold.app/'+a['CFBundleExecutable'])
               assert struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c)

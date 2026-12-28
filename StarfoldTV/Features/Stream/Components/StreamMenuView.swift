@@ -23,8 +23,14 @@ struct StreamMenuView: View {
             Button {
                 openGuide()
             } label: {
-                row("stream.menu.guide", symbol: "xbox.logo")
+                row("stream.menu.messagesGuide", symbol: "xbox.logo")
             }
+
+            Text("stream.menu.messagesGuide.help")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             Toggle(isOn: $settingsViewModel.shouldShowStatistics) {
                 row("stream.menu.statistics", symbol: "chart.bar.fill")

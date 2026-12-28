@@ -38,6 +38,10 @@ public final class AppViewModel: SigningIn, SessionControlling {
     private var consoleRefreshTask: Task<Void, Never>?
     private var playTask: Task<Void, Never>?
     private weak var streamHomeViewModel: HomeViewModel?
+    private var sessionRevision = 0
+    private var streamRequest = 0
+    private var streamCleanupTask: Task<Void, Never>?
+    private weak var stoppingStreamViewModel: StreamViewModel?
 
     public var signedInGamertag: String? {
         profile?.gamertag ?? accounts.first { $0.id == activeAccountID }?.gamertag
@@ -70,7 +74,10 @@ public final class AppViewModel: SigningIn, SessionControlling {
     }
 
     public func restore() async {
+        guard sessionState == .restoring else { return }
+        let revision = sessionRevision
         let restored = await accountService.restoreAccounts()
+        guard !Task.isCancelled, sessionState == .restoring, revision == sessionRevision else { return }
         signedInAccounts = .init(uniqueKeysWithValues: restored.map { ($0.id, $0) })
         accounts = restored.map(\.summary)
 
@@ -81,11 +88,15 @@ public final class AppViewModel: SigningIn, SessionControlling {
     private func activateOrShowWelcome(_ account: SignedInAccount?) {
         switch account {
         case let account?: activate(account)
-        case nil: sessionState = .signedOut
+        case nil:
+            retireCurrentSession()
+            preferences.lastAccountID = nil
+            sessionState = .signedOut
         }
     }
 
     private func activate(_ account: SignedInAccount) {
+        retireCurrentSession()
         activeAccountID = account.id
         preferences.lastAccountID = account.id
         sessionState = .signedIn
@@ -101,6 +112,30 @@ public final class AppViewModel: SigningIn, SessionControlling {
         restartConsoleRefresh()
     }
 
+    // Account-scoped work must not outlive the account, even when a server
+    // finishes a request after cancellation or the same XUID signs in again.
+    private func retireCurrentSession() {
+        sessionRevision += 1
+        streamRequest += 1
+        loadTask?.cancel()
+        loadTask = nil
+        consoleRefreshTask?.cancel()
+        consoleRefreshTask = nil
+        playTask?.cancel()
+        playTask = nil
+        _ = detachStream(preserveFrame: false)
+        controllerHub.routeInput(toGame: false)
+        activeAccountID = nil
+        profile = nil
+        homeViewModel = nil
+        libraryViewModel = nil
+        isSignInExpired = false
+    }
+
+    private func markSignInExpired(for revision: Int) {
+        if revision == sessionRevision { isSignInExpired = true }
+    }
+
     private func makeHomeViewModel(for account: SignedInAccount) -> HomeViewModel {
         let homeViewModel = HomeViewModel(
             accountID: account.id,
@@ -108,13 +143,21 @@ public final class AppViewModel: SigningIn, SessionControlling {
             libraryCache: libraryCache,
             clock: ContinuousClock()
         )
-        homeViewModel.onSignInRequired = { [weak self] in self?.isSignInExpired = true }
-        homeViewModel.onPlay = { [weak self] in self?.requestPlay($0) }
-        homeViewModel.onRefreshAccount = { [weak self] in await self?.refresh() }
+        let revision = sessionRevision
+        homeViewModel.onSignInRequired = { [weak self] in self?.markSignInExpired(for: revision) }
+        homeViewModel.onPlay = { [weak self] target in
+            guard let self, self.sessionRevision == revision else { return }
+            self.requestPlay(target)
+        }
+        homeViewModel.onRefreshAccount = { [weak self] in
+            guard let self, self.sessionRevision == revision else { return }
+            await self.refresh()
+        }
         return homeViewModel
     }
 
     private func requestPlay(_ target: StreamTarget) {
+        guard sessionState == .signedIn else { return }
         switch onPlayRequest {
         case let onPlayRequest?: onPlayRequest(target)
         case nil: playInBackground(target)
@@ -133,8 +176,12 @@ public final class AppViewModel: SigningIn, SessionControlling {
             preferences: preferences,
             libraryCache: libraryCache
         )
-        libraryViewModel.onSignInRequired = { [weak self] in self?.isSignInExpired = true }
-        libraryViewModel.onPlay = { [weak self] in self?.requestPlay($0) }
+        let revision = sessionRevision
+        libraryViewModel.onSignInRequired = { [weak self] in self?.markSignInExpired(for: revision) }
+        libraryViewModel.onPlay = { [weak self] target in
+            guard let self, self.sessionRevision == revision else { return }
+            self.requestPlay(target)
+        }
         return libraryViewModel
     }
 
@@ -144,24 +191,26 @@ public final class AppViewModel: SigningIn, SessionControlling {
         libraryViewModel: LibraryViewModel
     ) {
         loadTask?.cancel()
+        let revision = sessionRevision
         loadTask = Task {
-            async let profileLoad: Void = loadProfile(account)
+            async let profileLoad: Void = loadProfile(account, revision: revision)
             async let homeLoad: Void = homeViewModel.refresh()
             async let libraryLoad: Void = libraryViewModel.refresh()
             _ = await (profileLoad, homeLoad, libraryLoad)
         }
     }
 
-    private func loadProfile(_ account: SignedInAccount) async {
+    private func loadProfile(_ account: SignedInAccount, revision: Int) async {
         do {
             let profile = try await accountService.profile(of: account)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, revision == sessionRevision else { return }
 
             self.profile = profile
 
             updateGamertag(of: account, to: profile.gamertag)
         } catch XboxAccountError.signInRequired {
-            isSignInExpired = true
+            guard !Task.isCancelled else { return }
+            markSignInExpired(for: revision)
         } catch {
             log.error("Profile failed: \(String(describing: error))")
         }
@@ -194,14 +243,16 @@ public final class AppViewModel: SigningIn, SessionControlling {
         _ prompt: DeviceCodePrompt,
         onAuthorized: @escaping @MainActor () -> Void = {}
     ) async throws {
+        let revision = sessionRevision
         let account = try await accountService.completeSignIn(prompt, onAuthorized: onAuthorized)
         signedInAccounts[account.id] = account
 
         accounts.removeAll { $0.id == account.id }
         accounts.append(account.summary)
 
-        isSignInExpired = false
-
+        // The authorization has committed, but do not switch away from a
+        // different account the user selected while this request was running.
+        guard revision == sessionRevision else { return }
         activate(account)
     }
 
@@ -211,23 +262,22 @@ public final class AppViewModel: SigningIn, SessionControlling {
         activate(account)
     }
 
-    public func signOut() {
-        guard let id = activeAccountID, let account = signedInAccounts[id] else { return }
+    @discardableResult
+    public func signOut() -> Bool {
+        guard let id = activeAccountID, let account = signedInAccounts[id] else { return false }
 
-        try? accountService.signOut(account)
-
-        libraryCache.removeLastFrames(for: id)
+        do {
+            try accountService.signOut(account)
+        } catch {
+            log.error("Unable to remove the saved account")
+            return false
+        }
 
         signedInAccounts[id] = nil
         accounts.removeAll { $0.id == id }
-
-        activeAccountID = nil
-        profile = nil
-        homeViewModel = nil
-        libraryViewModel = nil
-        preferences.lastAccountID = nil
-
+        libraryCache.removeLastFrames(for: id)
         activateOrShowWelcome(accounts.first.flatMap { signedInAccounts[$0.id] })
+        return true
     }
 
     public func refresh() async {
@@ -247,21 +297,26 @@ public final class AppViewModel: SigningIn, SessionControlling {
     }
 
     public func play(_ target: StreamTarget) async {
+        let revision = sessionRevision
+        guard sessionState == .signedIn, !Task.isCancelled else { return }
         if needsNewStream(for: target) {
-            await startStream(target)
+            guard await startStream(target) else { return }
         }
 
+        guard !Task.isCancelled, revision == sessionRevision else { return }
         requestStreamPresentation()
     }
 
-    private func startStream(_ target: StreamTarget) async {
-        guard let account = activeAccount else { return }
+    private func startStream(_ target: StreamTarget) async -> Bool {
+        guard let account = activeAccount, !Task.isCancelled else { return false }
+        let revision = sessionRevision
+        streamRequest += 1
+        let request = streamRequest
 
-        if let streamViewModel {
-            keepLastFrame(of: streamViewModel)
-
-            await streamViewModel.stop(.userStopped)
-        }
+        await detachStream(preserveFrame: true)?.value
+        // An older request may resume after a switch/sign-out, or after a
+        // newer play request. Never reconnect its token or controller route.
+        guard !Task.isCancelled, revision == sessionRevision, request == streamRequest else { return false }
 
         let streamViewModel = StreamViewModel(
             target: target,
@@ -270,12 +325,43 @@ public final class AppViewModel: SigningIn, SessionControlling {
             streamService: account.streamService,
             streamDependencies: streamDependencies
         )
-        streamViewModel.onSignInRequired = { [weak self] in self?.isSignInExpired = true }
-        streamViewModel.onRestart = { [weak self] in await self?.restartStream() }
+        streamViewModel.onSignInRequired = { [weak self] in self?.markSignInExpired(for: revision) }
+        streamViewModel.onRestart = { [weak self, weak streamViewModel] in
+            guard let self, let streamViewModel, self.streamViewModel === streamViewModel,
+                self.sessionRevision == revision else { return }
+            await self.restartStream()
+        }
         self.streamViewModel = streamViewModel
         streamHomeViewModel = homeViewModel
 
         streamViewModel.start()
+        return true
+    }
+
+    private func detachStream(preserveFrame: Bool) -> Task<Void, Never>? {
+        let previous = streamCleanupTask
+        guard let ending = streamViewModel else { return previous }
+        if preserveFrame { keepLastFrame(of: ending) }
+        streamViewModel = nil
+        streamHomeViewModel = nil
+        return stopStream(ending, reason: .userStopped)
+    }
+
+    private func stopStream(_ ending: StreamViewModel, reason: StreamEndReason) -> Task<Void, Never> {
+        if stoppingStreamViewModel === ending, let streamCleanupTask {
+            return streamCleanupTask
+        }
+        let previous = streamCleanupTask
+        // Wait for old cleanup before a subsequent stream can acquire the
+        // shared renderer/controller runtime. Reuse an existing stop when a
+        // background event and account transition affect the same stream.
+        let stopping = Task {
+            await previous?.value
+            await ending.stop(reason)
+        }
+        streamCleanupTask = stopping
+        stoppingStreamViewModel = ending
+        return stopping
     }
 
     private func keepLastFrame(of streamViewModel: StreamViewModel) {
@@ -320,7 +406,7 @@ public final class AppViewModel: SigningIn, SessionControlling {
     public func restartStream() async {
         guard let target = streamViewModel?.target else { return }
 
-        await startStream(target)
+        _ = await startStream(target)
     }
 
     private var activeAccount: SignedInAccount? {
@@ -328,15 +414,8 @@ public final class AppViewModel: SigningIn, SessionControlling {
     }
 
     public func endStream() async {
-        guard let ending = streamViewModel else { return }
-
-        keepLastFrame(of: ending)
-
-        await ending.stop(.userStopped)
-
-        if streamViewModel === ending {
-            streamViewModel = nil
-        }
+        streamRequest += 1
+        await detachStream(preserveFrame: true)?.value
     }
 
     public func endStreamWhileAway() async {
@@ -344,7 +423,7 @@ public final class AppViewModel: SigningIn, SessionControlling {
 
         keepLastFrame(of: streamViewModel)
 
-        await streamViewModel.stop(.leftApp)
+        await stopStream(streamViewModel, reason: .leftApp).value
     }
 
     func needsNewStream(for target: StreamTarget) -> Bool {

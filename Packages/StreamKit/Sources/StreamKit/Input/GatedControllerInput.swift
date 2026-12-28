@@ -66,8 +66,16 @@ final class GatedControllerInput: @unchecked Sendable {
     }
 
     private func setSystemGestures(on gamepad: GCExtendedGamepad, isPlaying: Bool) {
+        #if os(tvOS)
+        // Apple TV owns Home/power/control center. Only forward Home when
+        // Game Controller supplies an unbound button; the in-stream Guide
+        // menu is the fallback for a system-bound Xbox logo.
+        gamepad.buttonHome?.preferredSystemGestureState = .enabled
+        let systemButtons = [gamepad.buttonMenu, gamepad.buttonOptions].compactMap { $0 }
+        #else
         let systemButtons = [gamepad.buttonMenu, gamepad.buttonOptions, gamepad.buttonHome]
             .compactMap { $0 }
+        #endif
 
         for button in systemButtons {
             button.preferredSystemGestureState = isPlaying ? .disabled : .enabled
@@ -79,12 +87,12 @@ final class GatedControllerInput: @unchecked Sendable {
 
         setSystemGestures(on: gamepad, isPlaying: policy.isPlaying)
 
-        update(slot: slot, state: GamepadState(reading: gamepad))
+        deliver(policy.attach(.slot(slot), state: GamepadState(reading: gamepad)))
     }
 
     func update(slot: UInt8, state: GamepadState?) {
-        if state == nil {
-            gamepads[slot] = nil
+        if state == nil, let gamepad = gamepads.removeValue(forKey: slot) {
+            setSystemGestures(on: gamepad, isPlaying: false)
         }
 
         deliver(policy.update(.slot(slot), state: state))

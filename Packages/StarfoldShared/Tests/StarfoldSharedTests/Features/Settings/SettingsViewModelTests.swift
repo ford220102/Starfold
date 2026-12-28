@@ -310,6 +310,16 @@ struct SettingsViewModelTests {
         #expect(session.signOutCount == 1)
     }
 
+    @Test
+    func tvSignOutEndsStreamBeforeRemovingAccount() async {
+        session.activeAccountID = "1111"
+        let settingsViewModel = makeSettings()
+
+        #expect(await settingsViewModel.signOutAfterEndingStream())
+        #expect(session.streamEndCount == 1)
+        #expect(session.signOutCount == 1)
+    }
+
     @Test(arguments: [true, false])
     func needsStreamRestartThenFollowsTheRunningStream(needsRestart: Bool) {
         // Given

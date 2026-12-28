@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Synchronization
 
 public struct AccountStore: Sendable {
     private let microsoftIdentity: MicrosoftIdentity
@@ -13,6 +14,14 @@ public struct AccountStore: Sendable {
     private let httpClient: HTTPClient
     private let now: @Sendable () -> Date
     private let accountKeyPrefix = "account."
+    private let generations = AccountGenerations()
+
+    // AccountStore is a value type, so copies must share the same lock.
+    // Serializing credential writes with deletion prevents an older, suspended
+    // refresh from recreating a removed account or replacing newer credentials.
+    private final class AccountGenerations: Sendable {
+        let values = Mutex<[String: UUID]>([:])
+    }
 
     private var deviceCodeFlow: DeviceCodeFlow {
         .init(
@@ -48,11 +57,14 @@ public struct AccountStore: Sendable {
     ) async throws -> XboxAccount {
         let microsoftToken = try await deviceCodeFlow.waitForToken(prompt)
 
+        try Task.checkCancellation()
         await onAuthorized()
+        try Task.checkCancellation()
 
         let userToken = try await tokenClient.userToken(
             microsoftAccessToken: microsoftToken.accessToken
         )
+        try Task.checkCancellation()
         let webToken = try await tokenClient.securityToken(
             userToken: userToken,
             relyingParty: .xboxLive
@@ -67,9 +79,14 @@ public struct AccountStore: Sendable {
             microsoftAccountToken: microsoftToken,
             webToken: webToken
         )
-        try save(stored)
+        let generation = UUID()
+        try generations.values.withLock { values in
+            try Task.checkCancellation()
+            try save(stored)
+            values[stored.xuid] = generation
+        }
 
-        return makeXboxAccount(from: stored)
+        return makeXboxAccount(from: stored, generation: generation)
     }
 
     private func save(_ stored: StoredAccount) throws {
@@ -80,13 +97,23 @@ public struct AccountStore: Sendable {
         accountKeyPrefix + xuid
     }
 
-    private func makeXboxAccount(from storedAccount: StoredAccount) -> XboxAccount {
+    private func makeXboxAccount(from storedAccount: StoredAccount, generation: UUID) -> XboxAccount {
         .init(
             storedAccount: storedAccount,
             deviceCodeFlow: deviceCodeFlow,
             tokenClient: tokenClient,
-            persist: { account in try save(account) },
-            now: now
+            persist: { account in
+                try generations.values.withLock { values in
+                    guard values[account.xuid] == generation else {
+                        throw XboxAccountError.signInRequired
+                    }
+                    try save(account)
+                }
+            },
+            now: now,
+            isCurrent: {
+                generations.values.withLock { $0[storedAccount.xuid] == generation }
+            }
         )
     }
 
@@ -98,14 +125,19 @@ public struct AccountStore: Sendable {
     }
 
     private func restoredAccount(key: String) -> XboxAccount? {
-        guard
-            let secret = try? secretStore.read(key),
-            let stored = try? JSONDecoder().decode(StoredAccount.self, from: secret)
-        else {
-            return nil
-        }
+        generations.values.withLock { values in
+            guard
+                let secret = try? secretStore.read(key),
+                let stored = try? JSONDecoder().decode(StoredAccount.self, from: secret),
+                key == secretKey(for: stored.xuid)
+            else {
+                return nil
+            }
 
-        return makeXboxAccount(from: stored)
+            let generation = UUID()
+            values[stored.xuid] = generation
+            return makeXboxAccount(from: stored, generation: generation)
+        }
     }
 
     private func isAccountKey(_ key: String) -> Bool {
@@ -113,6 +145,10 @@ public struct AccountStore: Sendable {
     }
 
     public func signOut(xuid: String) throws {
-        try secretStore.delete(secretKey(for: xuid))
+        try generations.values.withLock { values in
+            // Keep the current generation usable if Keychain reports a failure.
+            try secretStore.delete(secretKey(for: xuid))
+            values[xuid] = nil
+        }
     }
 }
