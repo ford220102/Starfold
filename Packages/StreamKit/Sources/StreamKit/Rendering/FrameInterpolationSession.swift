@@ -35,6 +35,8 @@ final class FrameInterpolationSession {
         )
         let width = Int((Double(format.width) * scale).rounded()) & ~1
         let height = Int((Double(format.height) * scale).rounded()) & ~1
+        #if compiler(>=6.4)
+        // These size-query symbols are first declared by the macOS 27 SDK.
         if #available(macOS 27.0, *) {
             guard
                 let maximumDimension =
@@ -47,6 +49,7 @@ final class FrameInterpolationSession {
                 width * height <= maximumPixelCount
             else { return nil }
         }
+        #endif
 
         let videoRange = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
         guard
