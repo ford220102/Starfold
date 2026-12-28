@@ -11,6 +11,8 @@ final class SessionControllingStub: SessionControlling {
     var accounts: [AccountSummary] = []
     var activeAccountID: String?
     var signedInGamertag: String?
+    var cloudMembershipEvidence: CloudMembershipEvidence = .unknown
+    var isCheckingCloudMembership = false
     var needsStreamRestartForSettings = false
     private(set) var switchedAccountIDs: [String] = []
     private(set) var signOutCount = 0
@@ -26,6 +28,8 @@ final class SessionControllingStub: SessionControlling {
         signOutCount += 1
         return true
     }
+
+    func refreshCloudMembership() async {}
 
     func endStream() async {
         streamEndCount += 1

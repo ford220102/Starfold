@@ -46,11 +46,13 @@ struct LiveCloudLibraryService: CloudLibraryService {
             uniquingKeysWith: { first, _ in first }
         )
         let isFreeToPlayOffering = await xboxAccount.isFreeToPlayCloud
+        let evidence = CloudMembershipEvidence.classify(titles: titles, isFreeToPlayOffering: isFreeToPlayOffering)
         let library = CloudLibrary(
             games: games,
             recentGames: recentTitles.compactMap { gamesByID[$0.id] },
             curated: await curatedLists(of: games, from: catalog),
-            access: access(for: titles, isFreeToPlayOffering: isFreeToPlayOffering)
+            access: evidence.access,
+            membershipEvidence: evidence
         )
         log.info(
             "Cloud library loaded +\(self.elapsed(since: started), privacy: .public): \(games.count, privacy: .public) games, \(library.recentGames.count, privacy: .public) recent, access \(String(describing: library.access), privacy: .public)"
@@ -110,9 +112,4 @@ struct LiveCloudLibraryService: CloudLibraryService {
         return lists
     }
 
-    private func access(for titles: [CloudTitle], isFreeToPlayOffering: Bool) -> CloudAccess {
-        let hasGamePassGames = titles.contains { $0.isPlayable && $0.isGrantedBySubscription }
-        let isFreeToPlay = isFreeToPlayOffering || !hasGamePassGames
-        return isFreeToPlay ? .freeToPlay : .gamePass
-    }
 }

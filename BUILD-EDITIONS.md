@@ -1,9 +1,9 @@
 # Starfold tvOS editions (unofficial)
 Based on upstream JarvanSun/Starfold, MIT, commit 6a72044240a8e47307280651867976297011bc5f.
 Two separately installable native tvOS builds with distinct bundle IDs and names: Starfold Remote and Starfold Cloud.
-They reuse the unchanged upstream streaming and sign-in implementation. Only visible entry points and stream mode selection differ; no change to authentication, entitlement checks or networking. TV uses existing dark presentation with green Aurora palette by default.
+They retain the upstream streaming and Microsoft sign-in protocols, with the account lifecycle, input and presentation refinements described below. No entitlement or subscription is created or modified. TV uses existing dark presentation with green Aurora palette by default.
 Top Shelf/deep links are disabled for the two editions, retaining upstream behavior for the default combined edition.
-Manual public GitHub Actions uses standard Xcode 27 runner. Artifacts are unsigned AppleTVOS device apps requiring signing with your own Apple credentials. Real gameplay and login must be checked on the actual device; compilation alone is not functional verification. Microsoft does not officially support the platform. No passwords, tokens or signing keys in this repository. Independent project, not the official Xbox app.
+Public GitHub Actions uses standard free macOS 26 ARM64 runner by default (Xcode 27 is optional). Both host and device architecture are verified. Artifacts are unsigned AppleTVOS device apps requiring signing with your own Apple credentials. Real gameplay and login must be checked on the actual device; compilation alone is not functional verification. Microsoft does not officially support the platform. No passwords, tokens or signing keys in this repository. Independent project, not the official Xbox app.
 
 ## Polish edition refinement (2026-12-28)
 
@@ -14,3 +14,8 @@ Manual public GitHub Actions uses standard Xcode 27 runner. Artifacts are unsign
 - Press Play/Pause on the Apple TV remote in a stream to access Xbox Guide/messages. This sends the existing Guide input; the server decides what Xbox UI is available. The game's own text dialog supports typing Polish characters where the game requests the keyboard. Standalone Xbox social inbox, voice/party chat and microphone transport are not implemented or falsely simulated.
 - Controller reconnection releases stale inputs and the settings show controller status. Physical Xbox button turns the controller on; Bluetooth pairing/disconnection and hardware power are not controllable by this app. If tvOS reserves Home, use the in-stream Guide action. Disconnecting the stream returns to Starfold, not to the Apple TV Home Screen; tvOS Home remains system-owned.
 - The user reported the previous signed device builds played successfully. New compilation, simulator and actual device/account switching/gameplay are separate checks. No guarantee of service availability or unlimited cloud play, and no entitlement, account, system gesture or DRM bypass.
+
+
+## Game Pass membership evidence (tvOS)
+
+After Microsoft login, the account settings and Cloud Gaming library show the latest authenticated `/v2/titles` response evidence. The **Game Pass Ultimate** badge requires a title with `hasEntitlement=true` and an exact `XGPULTIMATE` entry in `userSubscriptions`, on the non-free cloud offering. Other subscription codes, non-subscription game entitlements (for example a purchase), free access and unavailable/unverified evidence remain distinct. The `xgpuweb` offering alone and Microsoft sign-in alone never prove Ultimate. The account billing, payment, expiration and auto-renewal status are not verified by this API. A cached library may be browsed, but the verified membership badge is not cached; a new account/refresh must obtain fresh evidence. Server authorization remains unchanged and is required for every stream. No entitlement or subscription is created or bypassed by this display.

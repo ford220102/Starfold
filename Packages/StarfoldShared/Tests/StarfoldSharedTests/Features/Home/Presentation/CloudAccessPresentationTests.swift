@@ -11,7 +11,7 @@ import Testing
 @testable import StarfoldShared
 
 struct CloudAccessPresentationTests {
-    @Test(arguments: [CloudAccess.gamePass, .freeToPlay, .unavailable])
+    @Test(arguments: [CloudAccess.gamePass, .entitled, .freeToPlay, .unavailable])
     func rowStatusWhenAccessIsKnownThenIsTheCardSubtitle(access: CloudAccess) throws {
         // Given
         let subtitle = try #require(access.cardSubtitle(gameCount: 11))

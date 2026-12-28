@@ -20,7 +20,7 @@ struct CloudCard: View {
         HomeCard(
             title: Text("home.sources.cloud.title"),
             subtitle: subtitle,
-            status: Text(libraryViewModel.cloudAccess.statusText),
+            status: Text(statusText),
             statusColor: libraryViewModel.cloudAccess.statusColor,
             width: width,
             onSelect: onBrowse
@@ -31,6 +31,14 @@ struct CloudCard: View {
                 width: width
             )
         }
+    }
+
+    private var statusText: LocalizedStringResource {
+        if libraryViewModel.membershipEvidence == .ultimate
+            || (!libraryViewModel.isLoading && libraryViewModel.cloudAccess == .unknown) {
+            return libraryViewModel.membershipEvidence.statusText
+        }
+        return libraryViewModel.cloudAccess.statusText
     }
 
     private var subtitle: Text {

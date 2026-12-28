@@ -8,7 +8,7 @@ permissions:
 jobs:
   preview:
     runs-on: macos-26-intel  # visual-only fixture: no WebRTC binary
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           print('SELECTED SIMULATOR',s['name'],s['udid'])
           with open(os.environ['GITHUB_ENV'],'a') as f:f.write('TV_SIM='+s['udid']+'\n')
           PY
-      - name: Native screenshot fixture (no real Microsoft sign-in)
+      - name: Native screenshots and video (synthetic account only)
         run: |
           set -euo pipefail
           # Isolate native presentation from the incompatible streaming binary.
@@ -80,9 +80,29 @@ jobs:
             xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-settings-pl.png"
             sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-settings-pl.png"
             xcrun simctl terminate "$TV_SIM" "$bundle"
+            xcrun simctl launch "$TV_SIM" "$bundle" -AppleLanguages \(pl\) -AppleLocale pl_PL --visual-welcome
+            sleep 7
+            xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-welcome-pl.png"
+            xcrun simctl terminate "$TV_SIM" "$bundle"
+            # Capture the actual SwiftUI screen, not an external mockup.
+            # The timed fixture switches tab selection; no real user input/auth.
+            xcrun simctl io "$TV_SIM" recordVideo --codec=h264 --force "dist/Starfold-$edition-tour-pl.mp4" > "$RUNNER_TEMP/record-$edition.log" 2>&1 &
+            recorder=$!
+            trap 'kill -INT "$recorder" 2>/dev/null || true' EXIT
+            sleep 2
+            kill -0 "$recorder"
+            xcrun simctl launch "$TV_SIM" "$bundle" -AppleLanguages \(pl\) -AppleLocale pl_PL --visual-tour
+            sleep 22
+            kill -INT "$recorder"
+            wait "$recorder" || test -s "dist/Starfold-$edition-tour-pl.mp4"
+            trap - EXIT
+            test -s "dist/Starfold-$edition-tour-pl.mp4"
+            # macOS AVFoundation can verify the video stream without any upload.
+            swift -e 'import Foundation; import AVFoundation; let p = CommandLine.arguments.last!; let a = AVURLAsset(url: URL(fileURLWithPath:p)); let d = CMTimeGetSeconds(a.duration); guard d.isFinite && d >= 18 && !a.tracks(withMediaType:.video).isEmpty else { exit(1) }; print(d)' "dist/Starfold-$edition-tour-pl.mp4"
+            xcrun simctl terminate "$TV_SIM" "$bundle"
           done
-          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Polish Home/Library and Settings screenshots; release source unchanged by fixture.\n' > dist/README.txt
-          shasum -a 256 dist/*.png > dist/SHA256SUMS
+          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Polish welcome, Home/Library and Settings screenshots and actual native simulator recordings with timed tab selection; no physical controller or live gameplay shown. Release source unchanged by fixture.\n' > dist/README.txt
+          shasum -a 256 dist/*.png dist/*.mp4 > dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: Starfold-tvOS-native-visual-previews

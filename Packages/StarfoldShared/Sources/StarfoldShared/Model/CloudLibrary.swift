@@ -12,16 +12,19 @@ public struct CloudLibrary {
     var recentGames: [CloudGame]
     var curated: [CatalogClient.List: [CloudGame]]
     var access: CloudAccess
+    var membershipEvidence: CloudMembershipEvidence
 
     public init(
         games: [CloudGame],
         recentGames: [CloudGame],
         curated: [CatalogClient.List: [CloudGame]],
-        access: CloudAccess
+        access: CloudAccess,
+        membershipEvidence: CloudMembershipEvidence = .unknown
     ) {
         self.games = games
         self.recentGames = recentGames
         self.curated = curated
         self.access = access
+        self.membershipEvidence = membershipEvidence
     }
 }

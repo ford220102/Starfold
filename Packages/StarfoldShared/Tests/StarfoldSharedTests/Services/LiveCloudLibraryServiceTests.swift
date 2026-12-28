@@ -23,6 +23,7 @@ struct LiveCloudLibraryServiceTests {
 
         // Then
         #expect(library.access == .gamePass)
+        #expect(library.membershipEvidence == .ultimate)
         #expect(Set(library.games.map(\.id)) == ["ALPHA", "BRAVO"])
         #expect(Set(library.games.map(\.name)) == ["Alpha Racer", "Zeta Quest"])
         #expect(
@@ -56,11 +57,12 @@ struct LiveCloudLibraryServiceTests {
 
         // Then
         #expect(library.access == .freeToPlay)
+        #expect(library.membershipEvidence == .freeToPlay)
         #expect(!library.games.isEmpty)
     }
 
     @Test
-    func libraryWhenGamePassOfferingHasOnlyFreeGamesThenIsFreeToPlay() async throws {
+    func libraryWhenGamePassOfferingHasOnlyNonSubscriptionEntitlementThenIsEntitled() async throws {
         // Given
         let (server, service) = try await makeService(cloud: .gamePass)
         server.on(
@@ -75,8 +77,36 @@ struct LiveCloudLibraryServiceTests {
         let library = try await service.library()
 
         // Then
-        #expect(library.access == .freeToPlay)
+        #expect(library.access == .entitled)
+        #expect(library.membershipEvidence == .otherEntitlement)
         #expect(library.games.map(\.id) == ["FORTNITE"])
+    }
+
+    @Test
+    func libraryWithOtherSubscriptionCodeDoesNotClaimUltimate() async throws {
+        let (server, service) = try await makeService()
+        server.on(.cloudTitles, json: """
+            {"results":[{"titleId":"ALPHA","details":{"productId":"9AAA","hasEntitlement":true,"userSubscriptions":["UNKNOWN_TIER"]}}]}
+            """)
+        server.installCloudLibrary()
+
+        let library = try await service.library()
+        #expect(library.access == .gamePass)
+        #expect(library.membershipEvidence == .subscriptionUnspecified)
+    }
+
+    @Test
+    func libraryWithNoPositiveEntitlementNeverClaimsUltimateEvenOnPaidOffering() async throws {
+        let (server, service) = try await makeService()
+        server.on(.cloudTitles, json: """
+            {"results":[{"titleId":"ALPHA","details":{"productId":"9AAA","hasEntitlement":false,"userSubscriptions":["XGPULTIMATE"]}}]}
+            """)
+        server.installCloudLibrary()
+
+        let library = try await service.library()
+        #expect(library.access == .unknown)
+        #expect(library.membershipEvidence == .unknown)
+        #expect(library.games.isEmpty)
     }
 
     @Test
@@ -89,6 +119,7 @@ struct LiveCloudLibraryServiceTests {
 
         // Then
         #expect(library.access == .unavailable)
+        #expect(library.membershipEvidence == .unknown)
         #expect(library.games.isEmpty)
     }
 }

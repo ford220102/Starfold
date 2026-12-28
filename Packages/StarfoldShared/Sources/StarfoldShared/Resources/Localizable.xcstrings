@@ -1,6 +1,132 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "home.cloud.status.entitled" : {
+      "comment" : "Home: authenticated title access without a confirmed subscription",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game access"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostęp do gier"
+          }
+        }
+      }
+    },
+    "membership.ultimate" : {
+      "comment" : "Positive entitlement plus exact Ultimate subscription code returned by Xbox cloud titles; not billing status",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Pass Ultimate · entitlement confirmed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Pass Ultimate · potwierdzone uprawnienie"
+          }
+        }
+      }
+    },
+    "membership.subscription" : {
+      "comment" : "Subscription code present on an entitled title; exact tier not established",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription entitlement · tier unconfirmed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uprawnienie subskrypcyjne · plan niepotwierdzony"
+          }
+        }
+      }
+    },
+    "membership.otherEntitlement" : {
+      "comment" : "Non-free title entitlement without a subscription code; not proof of purchase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other game entitlement · subscription unconfirmed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne uprawnienie do gry · subskrypcja niepotwierdzona"
+          }
+        }
+      }
+    },
+    "membership.freeToPlay" : {
+      "comment" : "Free access is not proof of a subscription",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free-to-play access · membership unconfirmed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gry bezpłatne · członkostwo niepotwierdzone"
+          }
+        }
+      }
+    },
+    "membership.unknown" : {
+      "comment" : "No current positive membership evidence",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Pass membership not confirmed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Członkostwo Game Pass niepotwierdzone"
+          }
+        }
+      }
+    },
+    "membership.checking" : {
+      "comment" : "Fetching current authenticated title entitlements",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Game Pass entitlement…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie uprawnień Game Pass…"
+          }
+        }
+      }
+    },
     "home.cloud.status.available" : {
       "comment" : "Home: cloud card status when cloud gaming is available",
       "extractionState" : "manual",

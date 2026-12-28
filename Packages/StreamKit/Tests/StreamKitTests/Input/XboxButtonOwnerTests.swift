@@ -12,6 +12,7 @@ import Testing
 
 #if os(macOS)
 struct XboxButtonOwnerTests {
+    #if compiler(>=6.4)
     @available(macOS 27.0, *)
     @Test(arguments: [
         (GCControllerHomeButtonSettingsManager.InAppAction.defer, XboxButtonOwner.stream),
@@ -25,5 +26,15 @@ struct XboxButtonOwnerTests {
     ) {
         #expect(XboxButtonOwner(inAppAction: action) == expected)
     }
+    #else
+    @MainActor
+    @Test
+    func olderSDKDoesNotClaimHomeButtonOwnership() {
+        #expect(XboxButtonSettingsSource() == nil)
+        let settings = XboxButtonSettings()
+        settings.setControllerConnected(true)
+        #expect(settings.owner == .unknown)
+    }
+    #endif
 }
 #endif

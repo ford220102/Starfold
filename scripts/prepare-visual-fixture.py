@@ -2,7 +2,7 @@
 """Prepare disposable tvOS DEBUG simulator source: native UI, no stream runtime.
 
 Never run on a working tree with release products; invoke in an ephemeral
-checkout only. The workflow publishes PNGs, not the fixture app.
+checkout only. The workflow publishes PNGs and screen recordings, never the fixture app.
 """
 from pathlib import Path
 import json
@@ -95,7 +95,8 @@ public actor StreamController {
     s = app.read_text()
     a = 'AppDependencies(streamPlatform: StreamPlatform())\n        .makeAppViewModel()'
     assert s.count(a) == 1 and s.count('.task { await appViewModel.restore() }') == 1
-    app.write_text(s.replace(a, 'PreviewObjectPool.appViewModel(signedIn: true)')
+    app.write_text(s.replace('import StarfoldShared', 'import Foundation\nimport StarfoldShared', 1)
+                   .replace(a, 'PreviewObjectPool.appViewModel(signedIn: !ProcessInfo.processInfo.arguments.contains("--visual-welcome"))')
                    .replace('.task { await appViewModel.restore() }', ''))
     # Visual fixture can open the real native Settings view without simulating
     # a controller or communicating with a Microsoft account.
@@ -104,6 +105,21 @@ public actor StreamController {
     initial = '@State private var selectedTab = TVEdition.current == .cloud ? RootTab.library : RootTab.home'
     assert rv.count(initial) == 1
     rv = rv.replace(initial, '@State private var selectedTab = ProcessInfo.processInfo.arguments.contains("--visual-settings") ? RootTab.settings : (TVEdition.current == .cloud ? RootTab.library : RootTab.home)')
+    task = '.task { createStreamPresenter() }'
+    assert rv.count(task) == 1
+    rv = rv.replace(task, task + '''
+            .task {
+                // Visual QA, not device interaction: advance the genuine tab
+                // selection to show native Settings, then return to the start.
+                guard ProcessInfo.processInfo.arguments.contains("--visual-tour") else { return }
+                let startingTab = selectedTab
+                try? await Task.sleep(for: .seconds(8))
+                guard !Task.isCancelled else { return }
+                selectedTab = .settings
+                try? await Task.sleep(for: .seconds(8))
+                guard !Task.isCancelled else { return }
+                selectedTab = startingTab
+            }''')
     root_view.write_text(rv.replace('import StarfoldShared', 'import Foundation\nimport StarfoldShared', 1))
     count = 0
     for p in (ROOT/'StarfoldTV').rglob('*.swift'):

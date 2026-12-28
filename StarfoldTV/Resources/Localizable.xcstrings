@@ -1,6 +1,42 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "settings.account.membership.refresh" : {
+      "comment" : "Refresh the active account cloud title entitlement evidence",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh Game Pass status"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odśwież status Game Pass"
+          }
+        }
+      }
+    },
+    "settings.account.membership.note" : {
+      "comment" : "Membership evidence is not an account billing API",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on Xbox Cloud Gaming title entitlements. Billing, expiry and renewal are not verified."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na podstawie uprawnień do gier Xbox Cloud Gaming. Rozliczenia, termin ważności i odnowienie nie są weryfikowane."
+          }
+        }
+      }
+    },
     "app.tab.home" : {
       "comment" : "Tab bar: the home tab with consoles, cloud gaming and recent games",
       "localizations" : {

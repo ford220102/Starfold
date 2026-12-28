@@ -21,6 +21,9 @@ struct SettingsView: View {
         Form {
             AccountSettingsSection(
                 accounts: settingsViewModel.accountChoices,
+                membership: settingsViewModel.cloudMembershipEvidence,
+                isCheckingMembership: settingsViewModel.isCheckingCloudMembership,
+                onRefreshMembership: { Task { await settingsViewModel.refreshCloudMembership() } },
                 onSwitch: { switchAccount(to: $0) },
                 onAdd: onAddAccount,
                 onSignOut: { confirmSignOut() }

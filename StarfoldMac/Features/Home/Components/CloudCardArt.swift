@@ -43,7 +43,7 @@ struct CloudCardArt: View {
     private var placeholderStyle: AnyShapeStyle {
         switch access {
         case .unavailable: .init(.secondary)
-        case .gamePass, .freeToPlay, .unknown: .init(palette.primaryFill)
+        case .gamePass, .entitled, .freeToPlay, .unknown: .init(palette.primaryFill)
         }
     }
 

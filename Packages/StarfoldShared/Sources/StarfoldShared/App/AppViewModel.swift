@@ -47,6 +47,18 @@ public final class AppViewModel: SigningIn, SessionControlling {
         profile?.gamertag ?? accounts.first { $0.id == activeAccountID }?.gamertag
     }
 
+    public var cloudMembershipEvidence: CloudMembershipEvidence {
+        libraryViewModel?.membershipEvidence ?? .unknown
+    }
+
+    public var isCheckingCloudMembership: Bool {
+        libraryViewModel?.isLoading ?? false
+    }
+
+    public func refreshCloudMembership() async {
+        await libraryViewModel?.refresh()
+    }
+
     public var controllerHub: ControllerHub {
         streamDependencies.controllerHub
     }
