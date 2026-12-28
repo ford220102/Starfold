@@ -17,81 +17,59 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ford220102/Starfold
-      BUILD_RUN: '52282343016'
       BUILD_SHA: 3f6ec61fd4766cebb18bbf9596b4df4b518c1249
       RELEASE_TAG: tvos-polish-2026-12-28-v2
+      DRAFT_SLUG: untagged-abb985b5e20fe4f96dc7
     steps:
-      - name: Download exact successful artifacts without rebuilding
+      - name: Locate existing draft and verify exact assets, never recreate or overwrite
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" > run.json
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > releases.json
+          python3 - <<'PY'
+          import json,os, pathlib
+          pages=json.load(open("releases.json"))
+          rs=[r for page in pages for r in page]
+          candidates=[r for r in rs if r.get("draft") and r.get("html_url","").endswith("/"+os.environ["DRAFT_SLUG"])]
+          assert len(candidates)==1, "Existing draft not uniquely found"
+          r=candidates[0]
+          assert r["prerelease"] and r["target_commitish"]==os.environ["BUILD_SHA"]
+          assert r["name"]=="Starfold tvOS — polskie IPA (ARM64)"
+          expected={
+              "LICENSE":(1067,"8b18a010be05c903f747680232e63ffa45d9af6e7d646661b1b607d5c1cfec77"),
+              "SHA256SUMS":(188,"81e6b874bfc74b8eea2ce71552e22503e949f82d25fda54c25fea5955de36544"),
+              "THIRD_PARTY_NOTICES.md":(12688,"b3dca9f968e6d3426816274b66ecb742d62909aea6fd86c3d09c2f5064338df0"),
+              "Xbox-Gra-zdalna-tvOS.ipa":(26180190,"e99466b237db5b369ad03da8eece3e32b6b8af6c8bee8953f15da5b40ff7a9b8"),
+              "Xbox-Granie-w-chmurze-tvOS.ipa":(26268956,"ff9a516e73ce4d2434597a70a7f0b548f37c2877c4819e9af51342a9ec0e437b")
+          }
+          assert len(r["assets"])==5 and {a["name"] for a in r["assets"]}==set(expected)
+          with open("draft-assets.tsv","w") as out:
+              for a in r["assets"]:
+                  name=a["name"]
+                  size,digest=expected[name]
+                  assert a["size"]==size and a["state"]=="uploaded"
+                  if a.get("digest"):
+                      assert a["digest"]=="sha256:"+digest
+                  print(a["id"],name,digest,sep="\t",file=out)
+          pathlib.Path("release-id").write_text(str(r["id"]))
+          PY
+          mkdir verified
+          while IFS=$'\t' read -r asset name sha; do
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > "verified/$name"
+            printf '%s  %s\n' "$sha" "verified/$name" | sha256sum -c
+          done < draft-assets.tsv
+          (cd verified && sha256sum -c SHA256SUMS)
+      - name: Publish the existing approved draft after verified downloads
+        run: |
+          set -euo pipefail
+          release_id=$(cat release-id)
+          gh api --method PATCH "repos/$GH_REPO/releases/$release_id" -f tag_name="$RELEASE_TAG" -f target_commitish="$BUILD_SHA" -F draft=false -F prerelease=true > published.json
           python3 - <<'PY'
           import json,os
-          d=json.load(open("run.json"))
-          assert d["head_sha"]==os.environ["BUILD_SHA"]
-          assert d["status"]=="completed" and d["conclusion"]=="success"
+          r=json.load(open("published.json"))
+          assert not r["draft"] and r["prerelease"]
+          assert r["tag_name"]==os.environ["RELEASE_TAG"] and r["target_commitish"]==os.environ["BUILD_SHA"]
+          assert len(r["assets"])==5
+          print(r["html_url"])
+          for a in r["assets"]: print(a["name"],a["size"],a["browser_download_url"])
           PY
-          gh run download "$BUILD_RUN" --repo "$GH_REPO" --name Starfold-remote-tvOS-unsigned --dir remote
-          gh run download "$BUILD_RUN" --repo "$GH_REPO" --name Starfold-cloud-tvOS-unsigned --dir cloud
-          (cd remote && sha256sum -c SHA256SUMS)
-          (cd cloud && sha256sum -c SHA256SUMS)
-          echo 'e99466b237db5b369ad03da8eece3e32b6b8af6c8bee8953f15da5b40ff7a9b8  remote/Starfold-remote-tvOS-unsigned.ipa' | sha256sum -c
-          echo 'ff9a516e73ce4d2434597a70a7f0b548f37c2877c4819e9af51342a9ec0e437b  cloud/Starfold-cloud-tvOS-unsigned.ipa' | sha256sum -c
-          cmp remote/LICENSE cloud/LICENSE
-          cmp remote/THIRD_PARTY_NOTICES.md cloud/THIRD_PARTY_NOTICES.md
-          mkdir release
-          cp remote/Starfold-remote-tvOS-unsigned.ipa release/Xbox-Gra-zdalna-tvOS.ipa
-          cp cloud/Starfold-cloud-tvOS-unsigned.ipa release/Xbox-Granie-w-chmurze-tvOS.ipa
-          cp remote/LICENSE remote/THIRD_PARTY_NOTICES.md release/
-          (cd release && sha256sum *.ipa > SHA256SUMS)
-      - name: Verify native Apple TV device binaries and exact localized names
-        run: |
-          python3 - <<'PY'
-          import pathlib,plistlib,struct,zipfile
-          for edition,filename,display in [("remote","Xbox-Gra-zdalna-tvOS.ipa","Xbox – Gra zdalna"),("cloud","Xbox-Granie-w-chmurze-tvOS.ipa","Xbox – Granie w chmurze")]:
-              with zipfile.ZipFile(pathlib.Path("release")/filename) as z:
-                  assert z.testzip() is None
-                  names=z.namelist()
-                  app=next(p.rsplit("/",1)[0] for p in names if p.startswith("Payload/") and p.count("/")==2 and p.endswith("/Info.plist"))
-                  p=plistlib.loads(z.read(app+"/Info.plist"))
-                  assert p["CFBundleIdentifier"]=="net.ford220102.starfold."+edition
-                  assert p["CFBundleSupportedPlatforms"]==["AppleTVOS"] and p["MinimumOSVersion"]=="26.0"
-                  assert struct.unpack("<II",z.read(app+"/"+p["CFBundleExecutable"])[:8])==(0xfeedfacf,0x0100000c)
-                  assert plistlib.loads(z.read(app+"/pl.lproj/InfoPlist.strings"))["CFBundleDisplayName"]==display
-                  assert not any("/_CodeSignature/" in n for n in names)
-                  print(filename,"verified AppleTVOS ARM64, unsigned")
-          PY
-      - name: Create draft with exactly two direct IPA assets and licenses
-        run: |
-          set -euo pipefail
-          if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "Release already exists; refusing to overwrite"; exit 1
-          fi
-          cat > notes.md <<'EOF'
-          ## Apple TV — polska wersja
-          Dwie oddzielne aplikacje: Xbox – Gra zdalna i Xbox – Granie w chmurze.
-          Pobierz bezpośrednio plik `.ipa`. Nie trzeba pobierać archiwum ZIP z GitHub Actions ani wypakowywać IPA.
-
-          Niezależny, nieoficjalny projekt Starfold. Pakiety **niepodpisane**, Apple TV ARM64, minimalny tvOS 26.0, wymagają podpisania przed instalacją. Kompilacja obu aplikacji i testy regresji PASS; rzeczywiste logowanie, rozgrywka, zgodność sprzętowa z tvOS 27 i zmiana konta w nowej wersji niezweryfikowane. Dostęp do usług Xbox podlega prawdziwym uprawnieniom Microsoft.
-
-          Źródło: dokładny commit 3f6ec61fd4766cebb18bbf9596b4df4b518c1249, [run 52282343016](https://github.com/ford220102/Starfold/actions/runs/52282343016).
-          SHA-256 w pliku SHA256SUMS, licencje w LICENSE i THIRD_PARTY_NOTICES.md.
-          EOF
-          gh release create "$RELEASE_TAG" --repo "$GH_REPO" --target "$BUILD_SHA" --draft --prerelease --title "Starfold tvOS — polskie IPA (ARM64)" --notes-file notes.md release/Xbox-Gra-zdalna-tvOS.ipa release/Xbox-Granie-w-chmurze-tvOS.ipa release/SHA256SUMS release/LICENSE release/THIRD_PARTY_NOTICES.md
-      - name: Verify uploaded asset names, bytes and digests before public release
-        run: |
-          set -euo pipefail
-          gh api "repos/$GH_REPO/releases/tags/$RELEASE_TAG" > released.json
-          python3 - <<'PY'
-          from pathlib import Path
-          import json,hashlib
-          r=json.load(open("released.json"))
-          assert r["draft"] and r["prerelease"]
-          files={p.name:(p.stat().st_size,"sha256:"+hashlib.sha256(p.read_bytes()).hexdigest()) for p in Path("release").iterdir()}
-          assets={a["name"]:(a["size"],a["digest"]) for a in r["assets"]}
-          assert files==assets,(files,assets)
-          assert all(a["state"]=="uploaded" for a in r["assets"])
-          print("5/5 exact release assets verified including both unwrapped IPA files")
-          PY
-          gh release edit "$RELEASE_TAG" --repo "$GH_REPO" --draft=false --prerelease
-          gh api "repos/$GH_REPO/releases/tags/$RELEASE_TAG" --jq '{html_url,draft,prerelease,assets:[.assets[]|{name,size,digest,browser_download_url}]}'
+          gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha' | grep -Fx "$BUILD_SHA"
