@@ -45,6 +45,19 @@ jobs:
           assert s.count('.task { await appViewModel.restore() }')==1
           s=s.replace('.task { await appViewModel.restore() }','')
           p.write_text(s)
+          # Parameterized SwiftUI Preview macros require Xcode 27. Suppress only
+          # those DEBUG preview declarations in the temporary simulator checkout.
+          # Keep PreviewObjectPool and the actual RootView/feature code compiled.
+          import re
+          changed=0
+          for q in Path('StarfoldTV').rglob('*.swift'):
+              old=q.read_text()
+              new,n=re.subn(r'(?m)^#if DEBUG(?=\n#Preview)', '#if DEBUG && compiler(>=6.4)',old)
+              if n:
+                  q.write_text(new)
+                  changed+=n
+          assert changed>=8
+          print('DEBUG preview declaration guards:',changed)
           PY
           xcrun simctl boot "$TV_SIM"
           xcrun simctl bootstatus "$TV_SIM" -b
