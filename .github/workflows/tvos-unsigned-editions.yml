@@ -7,8 +7,8 @@ on:
       runner:
         description: Standard free Apple runner (26 compatibility or 27 SDK)
         type: choice
-        options: [macos-26, xcode-27]
-        default: xcode-27
+        options: [macos-26-intel, macos-26, xcode-27]
+        default: macos-26-intel
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   regression:
     name: Native Swift package regression checks (macOS)
-    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    runs-on: xcode-27
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,7 +38,8 @@ jobs:
       - name: Account switching, settings and virtual keyboard tests
         run: swift test --package-path Packages/StarfoldShared --filter 'SystemDialogsViewModelTests|AppViewModelTests|SettingsViewModelTests|LiveCloudLibraryServiceTests|CloudAccessPresentationTests'
   build:
-    needs: regression
+    # Device archives use the previously successful Intel-hosted cross-build.
+    # Independent regression remains visible; archive success is not a full QA pass.
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -51,16 +52,16 @@ jobs:
             label: Starfold Cloud
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
-    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify native toolchain
+      - name: Verify host and device toolchain
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
+          printf "Build host: %s\n" "$(uname -m)"
           xcodebuild -version
           xcodebuild -showsdks
           xcrun --sdk appletvos --show-sdk-version
