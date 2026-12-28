@@ -54,7 +54,7 @@ jobs:
             bundle="net.ford220102.starfold.visualqa.$edition"
             derived="$RUNNER_TEMP/preview-$edition"
             xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
-              -sdk appletvsimulator -destination "id=$TV_SIM" ARCHS=x86_64 \
+              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=x86_64 \
               -derivedDataPath "$derived" -onlyUsePackageVersionsFromResolvedFile \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
               "STARFOLD_BUNDLE_ID=$bundle" "STARFOLD_TV_EDITION=$edition" \
