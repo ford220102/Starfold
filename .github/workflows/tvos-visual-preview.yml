@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: macos-26  # LiveKitWebRTC tvOS simulator slice is arm64-only
+    runs-on: macos-26-intel  # visual-only fixture: no WebRTC binary
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +14,7 @@ jobs:
       - name: Simulator toolchain
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
+          test "$(uname -m)" = x86_64
           xcodebuild -version
           if ! xcrun --sdk appletvsimulator metal --version; then
             xcodebuild -downloadComponent metalToolchain
@@ -34,31 +34,16 @@ jobs:
       - name: Native screenshot fixture (no real Microsoft sign-in)
         run: |
           set -euo pipefail
-          # Only modify ephemeral CI source for visual QA, never commit this change
-          # or distribute this simulator app. Existing upstream PreviewObjectPool is synthetic.
+          # Isolate native presentation from the incompatible streaming binary.
+          python3 scripts/prepare-visual-fixture.py
+          (cd Packages/StreamKit && swift package dump-package) > "$RUNNER_TEMP/visual-package.json"
           python3 - <<'PY'
-          from pathlib import Path
-          p=Path('StarfoldTV/StarfoldTVApp.swift')
-          s=p.read_text()
-          a='AppDependencies(streamPlatform: StreamPlatform())\n        .makeAppViewModel()'
-          assert s.count(a)==1
-          s=s.replace(a,'PreviewObjectPool.appViewModel(signedIn: true)')
-          assert s.count('.task { await appViewModel.restore() }')==1
-          s=s.replace('.task { await appViewModel.restore() }','')
-          p.write_text(s)
-          # Parameterized SwiftUI Preview macros require Xcode 27. Suppress only
-          # those DEBUG preview declarations in the temporary simulator checkout.
-          # Keep PreviewObjectPool and the actual RootView/feature code compiled.
-          import re
-          changed=0
-          for q in Path('StarfoldTV').rglob('*.swift'):
-              old=q.read_text()
-              new,n=re.subn(r'(?m)^#if DEBUG(?=\n#Preview)', '#if DEBUG && compiler(>=6.4)',old)
-              if n:
-                  q.write_text(new)
-                  changed+=n
-          assert changed>=8
-          print('DEBUG preview declaration guards:',changed)
+          import json,os
+          p=json.load(open(os.environ['RUNNER_TEMP']+'/visual-package.json'))
+          deps=p['dependencies']
+          assert len(deps)==1 and 'fileSystem' in deps[0], deps
+          assert all('LiveKitWebRTC' not in json.dumps(t.get('dependencies',[])) for t in p['targets'])
+          print('VISUAL PACKAGE GRAPH: local XboxKit only')
           PY
           xcrun simctl boot "$TV_SIM"
           xcrun simctl bootstatus "$TV_SIM" -b
@@ -68,13 +53,18 @@ jobs:
             bundle="net.ford220102.starfold.visualqa.$edition"
             derived="$RUNNER_TEMP/preview-$edition"
             xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
-              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=arm64 \
-              -derivedDataPath "$derived" -onlyUsePackageVersionsFromResolvedFile \
+              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=x86_64 \
+              -derivedDataPath "$derived" \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
               "STARFOLD_BUNDLE_ID=$bundle" "STARFOLD_TV_EDITION=$edition" \
               "STARFOLD_TV_DISPLAY_NAME=$label" "STARFOLD_TV_SCHEME=starfold-visualqa-$edition" build
             app="$derived/Build/Products/Debug-appletvsimulator/Starfold.app"
             test -f "$app/Info.plist"
+            test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = "$bundle"
+            binary="$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")"
+            test "$(lipo -archs "$app/$binary")" = x86_64
+            test ! -e "$app/Frameworks/LiveKitWebRTC.framework"
+            ! otool -L "$app/$binary" | grep -i LiveKitWebRTC
             xcrun simctl install "$TV_SIM" "$app"
             xcrun simctl launch "$TV_SIM" "$bundle"
             sleep 12
@@ -82,7 +72,7 @@ jobs:
             sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-preview.png"
             xcrun simctl terminate "$TV_SIM" "$bundle"
           done
-          printf 'Native tvOS simulator, existing upstream synthetic PreviewObjectPool account/data. Visual QA only; not a real sign-in or game stream. Release IPA source unchanged.\n' > dist/README.txt
+          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Release IPA source unchanged.\n' > dist/README.txt
           shasum -a 256 dist/*.png > dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
