@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: macos-26-intel
+    runs-on: macos-26  # LiveKitWebRTC tvOS simulator slice is arm64-only
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -14,6 +14,7 @@ jobs:
       - name: Simulator toolchain
         run: |
           set -euo pipefail
+          test "$(uname -m)" = arm64
           xcodebuild -version
           if ! xcrun --sdk appletvsimulator metal --version; then
             xcodebuild -downloadComponent metalToolchain
@@ -67,7 +68,7 @@ jobs:
             bundle="net.ford220102.starfold.visualqa.$edition"
             derived="$RUNNER_TEMP/preview-$edition"
             xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
-              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=x86_64 \
+              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=arm64 \
               -derivedDataPath "$derived" -onlyUsePackageVersionsFromResolvedFile \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
               "STARFOLD_BUNDLE_ID=$bundle" "STARFOLD_TV_EDITION=$edition" \
