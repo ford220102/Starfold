@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: macos-26-intel  # visual-only fixture: no WebRTC binary
+    runs-on: macos-26  # ARM64 visual-only fixture: no WebRTC binary
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,7 @@ jobs:
       - name: Simulator toolchain
         run: |
           set -euo pipefail
-          test "$(uname -m)" = x86_64
+          test "$(uname -m)" = arm64
           xcodebuild -version
           if ! xcrun --sdk appletvsimulator metal --version; then
             xcodebuild -downloadComponent metalToolchain
@@ -33,7 +33,7 @@ jobs:
           print('SELECTED SIMULATOR',s['name'],s['udid'])
           with open(os.environ['GITHUB_ENV'],'a') as f:f.write('TV_SIM='+s['udid']+'\n')
           PY
-      - name: Native screenshots and video (synthetic account only)
+      - name: Native screenshots (synthetic account only)
         run: |
           set -euo pipefail
           # Isolate native presentation from the incompatible streaming binary.
@@ -56,7 +56,7 @@ jobs:
             derived="$RUNNER_TEMP/preview-$edition"
             python3 scripts/select-tv-icon.py --edition "$edition"
             xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
-              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=x86_64 \
+              -sdk appletvsimulator -destination 'generic/platform=tvOS Simulator' ARCHS=arm64 \
               -derivedDataPath "$derived" \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
               "STARFOLD_BUNDLE_ID=$bundle" "STARFOLD_TV_EDITION=$edition" \
@@ -66,7 +66,7 @@ jobs:
             python3 scripts/localize-tv-display-name.py --edition "$edition" --app "$app"
             test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")" = "$bundle"
             binary="$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Info.plist")"
-            test "$(lipo -archs "$app/$binary")" = x86_64
+            test "$(lipo -archs "$app/$binary")" = arm64
             test ! -e "$app/Frameworks/LiveKitWebRTC.framework"
             ! otool -L "$app/$binary" | grep -i LiveKitWebRTC
             xcrun simctl install "$TV_SIM" "$app"
@@ -84,6 +84,46 @@ jobs:
             sleep 7
             xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-welcome-pl.png"
             xcrun simctl terminate "$TV_SIM" "$bundle"
+          done
+          # Decode all six native screenshots and validate their dimensions before upload.
+          mkdir -p "$RUNNER_TEMP/verified-png"
+          for edition in remote cloud; do
+            for view in preview settings-pl welcome-pl; do
+              png="dist/Starfold-$edition-$view.png"
+              test -s "$png"
+              # Re-encode through macOS ImageIO to ensure the actual pixels decode.
+              sips -s format png "$png" --out "$RUNNER_TEMP/decoded.png" >/dev/null
+              python3 - "$png" "$RUNNER_TEMP/decoded.png" <<'PY'
+          import struct,sys
+          def shape(path):
+              with open(path,'rb') as f:
+                  header=f.read(24)
+              assert header[:8]==b'\x89PNG\r\n\x1a\n' and header[12:16]==b'IHDR',path
+              return struct.unpack('>II',header[16:24])
+          size=shape(sys.argv[1])
+          assert size in {(1920,1080),(3840,2160)} and size==shape(sys.argv[2]),size
+          print(sys.argv[1],size)
+          PY
+              cp "$png" "$RUNNER_TEMP/verified-png/"
+            done
+          done
+          (
+            cd "$RUNNER_TEMP/verified-png"
+            printf 'Verified six native tvOS ARM64 simulator PNGs. Synthetic account; visual QA only. No real authentication, live gameplay or video validation claimed in this screenshot-only artifact.\n' > README.txt
+            shasum -a 256 ./*.png > SHA256SUMS
+            shasum -a 256 -c SHA256SUMS
+          )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Starfold-tvOS-native-verified-screenshots
+          path: ${{ runner.temp }}/verified-png/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Native video recordings (synthetic account only)
+        run: |
+          set -euo pipefail
+          for edition in remote cloud; do
+            bundle="net.ford220102.starfold.visualqa.$edition"
             # Capture the actual SwiftUI screen, not an external mockup.
             # The timed fixture switches tab selection; no real user input/auth.
             xcrun simctl io "$TV_SIM" recordVideo --codec=h264 --force "dist/Starfold-$edition-tour-pl.mp4" > "$RUNNER_TEMP/record-$edition.log" 2>&1 &
@@ -101,7 +141,7 @@ jobs:
             swift -e 'import Foundation; import AVFoundation; let p = CommandLine.arguments.last!; let a = AVURLAsset(url: URL(fileURLWithPath:p)); let d = CMTimeGetSeconds(a.duration); guard d.isFinite && d >= 18 && !a.tracks(withMediaType:.video).isEmpty else { exit(1) }; print(d)' "dist/Starfold-$edition-tour-pl.mp4"
             xcrun simctl terminate "$TV_SIM" "$bundle"
           done
-          printf 'Native tvOS Intel simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Polish welcome, Home/Library and Settings screenshots and actual native simulator recordings with timed tab selection; no physical controller or live gameplay shown. Release source unchanged by fixture.\n' > dist/README.txt
+          printf 'Native tvOS ARM64 simulator, existing native UI and synthetic PreviewObjectPool account/data. Streaming implementation excluded and replaced by fail-closed fixture; visual QA only, not a real sign-in or stream. Polish welcome, Home/Library and Settings screenshots and actual native simulator recordings with timed tab selection; no physical controller or live gameplay shown. Release source unchanged by fixture.\n' > dist/README.txt
           shasum -a 256 dist/*.png dist/*.mp4 > dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
