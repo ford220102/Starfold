@@ -24,7 +24,7 @@ jobs:
             bundle: net.ford220102.starfold.cloud
     name: tvOS ${{ matrix.edition }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +35,13 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks
           xcrun --sdk appletvos --show-sdk-version
+      - name: Ensure Apple Metal shader compiler
+        run: |
+          set -euo pipefail
+          if ! xcrun --sdk appletvos metal --version; then
+            xcodebuild -downloadComponent metalToolchain
+          fi
+          xcrun --sdk appletvos metal --version
       - name: Build native Apple TV device application
         env:
           EDITION: ${{ matrix.edition }}
