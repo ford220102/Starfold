@@ -1,0 +1,78 @@
+name: Starfold tvOS native visual preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Simulator toolchain
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          if ! xcrun --sdk appletvsimulator metal --version; then
+            xcodebuild -downloadComponent metalToolchain
+          fi
+          xcrun --sdk appletvsimulator metal --version
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open(os.environ['RUNNER_TEMP']+'/devices.json'))['devices']
+          options=[x for k,v in d.items() if 'tvOS-26-' in k for x in v
+                   if x.get('isAvailable') and 'Apple TV 4K (3rd generation)' in x['name']]
+          assert options, 'No Apple TV 4K simulator'
+          s=next((x for x in options if '1080p' in x['name']),options[0])
+          print('SELECTED SIMULATOR',s['name'],s['udid'])
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('TV_SIM='+s['udid']+'\n')
+          PY
+      - name: Native screenshot fixture (no real Microsoft sign-in)
+        run: |
+          set -euo pipefail
+          # Only modify ephemeral CI source for visual QA, never commit this change
+          # or distribute this simulator app. Existing upstream PreviewObjectPool is synthetic.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('StarfoldTV/StarfoldTVApp.swift')
+          s=p.read_text()
+          a='AppDependencies(streamPlatform: StreamPlatform())\n        .makeAppViewModel()'
+          assert s.count(a)==1
+          s=s.replace(a,'PreviewObjectPool.appViewModel(signedIn: true)')
+          assert s.count('.task { await appViewModel.restore() }')==1
+          s=s.replace('.task { await appViewModel.restore() }','')
+          p.write_text(s)
+          PY
+          xcrun simctl boot "$TV_SIM"
+          xcrun simctl bootstatus "$TV_SIM" -b
+          mkdir -p dist
+          for edition in remote cloud; do
+            case "$edition" in remote) label='Starfold Remote';; cloud) label='Starfold Cloud';; esac
+            bundle="net.ford220102.starfold.visualqa.$edition"
+            derived="$RUNNER_TEMP/preview-$edition"
+            xcodebuild -project Starfold.xcodeproj -scheme StarfoldTV -configuration Debug \
+              -sdk appletvsimulator -destination "id=$TV_SIM" ARCHS=x86_64 \
+              -derivedDataPath "$derived" -onlyUsePackageVersionsFromResolvedFile \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+              "STARFOLD_BUNDLE_ID=$bundle" "STARFOLD_TV_EDITION=$edition" \
+              "STARFOLD_TV_DISPLAY_NAME=$label" "STARFOLD_TV_SCHEME=starfold-visualqa-$edition" build
+            app="$derived/Build/Products/Debug-appletvsimulator/Starfold.app"
+            test -f "$app/Info.plist"
+            xcrun simctl install "$TV_SIM" "$app"
+            xcrun simctl launch "$TV_SIM" "$bundle"
+            sleep 12
+            xcrun simctl io "$TV_SIM" screenshot "dist/Starfold-$edition-preview.png"
+            sips -g pixelWidth -g pixelHeight "dist/Starfold-$edition-preview.png"
+            xcrun simctl terminate "$TV_SIM" "$bundle"
+          done
+          printf 'Native tvOS simulator, existing upstream synthetic PreviewObjectPool account/data. Visual QA only; not a real sign-in or game stream. Release IPA source unchanged.\n' > dist/README.txt
+          shasum -a 256 dist/*.png > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Starfold-tvOS-native-visual-previews
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
