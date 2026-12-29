@@ -1,0 +1,14 @@
+{
+  "originHash" : "c029a53c700b097d89077ed576a25854c708b316392c117d701e62898c12d8ca",
+  "pins" : [
+    {
+      "identity" : "webrtc-xcframework",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/livekit/webrtc-xcframework.git",
+      "state" : {
+        "revision" : "c73deceaddd9c07293871ae28f24d4326cc86d62"
+      }
+    }
+  ],
+  "version" : 3
+}

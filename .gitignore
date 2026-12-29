@@ -5,6 +5,7 @@ DerivedData/
 .swiftpm/
 build/
 Packages/*/Package.resolved
+!Packages/StreamKit/Package.resolved
 .asc/
 *.ipa
 *.dSYM

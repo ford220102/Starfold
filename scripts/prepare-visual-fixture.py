@@ -5,6 +5,7 @@ Never run on a working tree with release products; invoke in an ephemeral
 checkout only. The workflow publishes PNGs, not the fixture app.
 """
 from pathlib import Path
+import hashlib
 import json
 import re
 
@@ -32,6 +33,10 @@ def main():
     resolved = ROOT/'Starfold.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
     pins = json.loads(resolved.read_text())['pins']
     assert len(pins) == 1 and pins[0]['identity'] == 'webrtc-xcframework'
+    package_resolved = PKG/'Package.resolved'
+    standalone_lock = json.loads(package_resolved.read_text())
+    assert standalone_lock['pins'] == pins, 'Standalone and workspace WebRTC pins differ'
+    assert standalone_lock['originHash'] == hashlib.sha256(manifest.read_bytes()).hexdigest()
     # No external package remains. Keep local XboxKit, same compiler option,
     # rendering resources and all other StreamKit sources.
     excludes = ',\n                '.join(json.dumps(p) for p in sorted(EXCLUDED))
@@ -56,6 +61,7 @@ let package = Package(
 ''')
     # Removed sole package in disposable checkout. All other packages local.
     resolved.unlink()
+    package_resolved.unlink()
     stub = SOURCES/'VisualFixtureStreaming.swift'
     assert not stub.exists()
     stub.write_text('''// Visual QA only. No stream implementation or transport exists here.
